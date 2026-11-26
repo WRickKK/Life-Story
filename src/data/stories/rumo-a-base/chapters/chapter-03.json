@@ -1,0 +1,1053 @@
+{
+  "id": "chapter-03",
+  "number": 3,
+  "title": "O que os olhos não veem",
+  "subtitle": "Talento chama atenção. Caráter decide o que fica.",
+  "epigraph": "O campo registra o que a boca esconde.",
+  "start": "c03-01",
+  "ending": {
+    "eyebrow": "Fim do Capítulo III",
+    "title": "O que os olhos não veem também pesa.",
+    "text": "Você mostrou técnica, cometeu erros e escolheu lados. Rafael e André viram coisas que você não disse em voz alta.",
+    "nextTease": "No Capítulo IV — O peso de continuar, a pressão sai do campo e entra em casa. E nem todo mundo vai aguentar do mesmo jeito.",
+    "next": "chapter-04",
+    "echoes": [
+      {
+        "text": "Você arriscou. Rafael anotou os acertos e o preço deles.",
+        "when": {
+          "flags": [
+            "risk_play"
+          ]
+        }
+      },
+      {
+        "text": "Você escolheu não errar. André ainda espera ver o que você faz quando o seguro não basta.",
+        "when": {
+          "flags": [
+            "safe_play"
+          ]
+        }
+      },
+      {
+        "text": "Você jogou para o time. O circuito não era sobre você.",
+        "when": {
+          "flags": [
+            "team_play"
+          ]
+        }
+      },
+      {
+        "text": "Você assumiu o erro. Rafael viu. Isso muda a próxima conversa.",
+        "when": {
+          "flags": [
+            "resilience_accept"
+          ]
+        }
+      },
+      {
+        "text": "Você escondeu o erro. O campo viu mesmo assim.",
+        "when": {
+          "flags": [
+            "resilience_hide"
+          ]
+        }
+      },
+      {
+        "text": "Você apontou o erro dos outros. Alguém vai lembrar disso quando a pressão aumentar.",
+        "when": {
+          "flags": [
+            "resilience_blame"
+          ]
+        }
+      },
+      {
+        "text": "André ouviu a sua resposta. Ele não esquece o que as pessoas dizem quando acham que ninguém está anotando.",
+        "when": {
+          "anyFlags": [
+            "andre_noticed",
+            "andre_curious"
+          ]
+        }
+      },
+      {
+        "text": "Você tentou segurar o grupo. Rafael não anota isso. Ele guarda.",
+        "when": {
+          "flags": [
+            "team_first"
+          ]
+        }
+      },
+      {
+        "text": "Você escolheu o lado de Lucas. Ele vai lembrar. Não se sabe ainda como.",
+        "when": {
+          "flags": [
+            "lucas_bond"
+          ]
+        }
+      },
+      {
+        "text": "Você escolheu o lado de Gabriel. Ele não sabe retribuir ainda, mas sabe que você ficou.",
+        "when": {
+          "flags": [
+            "gabriel_bond"
+          ]
+        }
+      },
+      {
+        "text": "O passe para Gabriel abriu outra coisa, mais difícil de medir.",
+        "when": {
+          "flags": [
+            "pass_gabriel"
+          ]
+        }
+      },
+      {
+        "text": "O passe para Lucas abriu o gol. Também abriu uma dívida.",
+        "when": {
+          "flags": [
+            "pass_lucas"
+          ]
+        }
+      },
+      {
+        "text": "A trave ainda está ecoando. Rafael também.",
+        "when": {
+          "flags": [
+            "shot_self"
+          ]
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "c03-01",
+      "title": "Segundo dia",
+      "location": "Clube Atlântico — campo 2",
+      "time": "07h58",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 301,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "O corpo chega antes da cabeça. As pernas ainda guardam o primeiro dia; a cabeça finge que não."
+        },
+        {
+          "type": "narration",
+          "text": "A lista de candidatos na parede do vestiário já é menor. Ninguém comenta os nomes que sumiram. Todos contam."
+        },
+        {
+          "type": "dialogue",
+          "text": "Bom dia, sobreviventes. Hoje não tem aquecimento bonito. Hoje tem avaliação.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "narration",
+          "text": "Lucas está do outro lado do campo, alongando como se o corpo não sentisse nada. Gabriel checa a chuteira pela terceira vez."
+        },
+        {
+          "type": "thought",
+          "text": "Você tem uma manhã para mostrar o que sabe. E uma tarde para mostrar o que faz quando erra.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c03-02"
+    },
+    {
+      "id": "c03-02",
+      "title": "Avaliação técnica",
+      "location": "Clube Atlântico — campo 2",
+      "time": "08h18",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 302,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "O circuito tem quatro estações: passe curto, condução, finalização e tomada de decisão. André fica atrás de uma delas, sem olhar para os candidatos."
+        },
+        {
+          "type": "dialogue",
+          "text": "Não quero ver o que vocês fazem quando está fácil. Quero ver a escolha que vocês fazem quando o corpo pede o contrário.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "narration",
+          "text": "Na estação de finalização, o goleiro fecha o ângulo. Lucas finaliza no canto. Gabriel escolhe o passe. Você recebe a bola e o tempo parece diminuir."
+        },
+        {
+          "type": "thought",
+          "text": "O que você escolhe quando ninguém definiu a resposta certa?",
+          "speaker": "player"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c03-risk",
+          "text": "Arriscar o chute mais difícil. Se acertar, ninguém vai esquecer.",
+          "next": "c03-03",
+          "effects": [
+            "risk_play"
+          ]
+        },
+        {
+          "id": "c03-safe",
+          "text": "Fazer o simples bem feito. Não errar já é uma resposta.",
+          "next": "c03-03",
+          "effects": [
+            "safe_play"
+          ]
+        },
+        {
+          "id": "c03-team",
+          "text": "Tocar para o companheiro em melhor posição. O exercício é individual, mas o jogo não.",
+          "next": "c03-03",
+          "effects": [
+            "team_play"
+          ]
+        }
+      ],
+      "summary": "A avaliação técnica exige uma escolha que nenhum cronograma explica."
+    },
+    {
+      "id": "c03-03",
+      "title": "O que o circuito mostrou",
+      "location": "Clube Atlântico — campo 2",
+      "time": "08h34",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 303,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "A bola sai do seu pé. O som do campo muda por um instante, como se todos tivessem decidido respirar juntos."
+        },
+        {
+          "type": "narration",
+          "text": "Você arriscou. Duas jogadas funcionaram, uma quase custou caro. Rafael anotou as três. André anotou a terceira duas vezes.",
+          "when": {
+            "flags": [
+              "risk_play"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Você não errou. Também não mostrou nada que André ainda não tivesse visto. Rafael assente uma vez, sem entusiasmo.",
+          "when": {
+            "flags": [
+              "safe_play"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Você escolheu o passe certo duas vezes. O circuito não era sobre você. André levanta os olhos do caderno pela primeira vez.",
+          "when": {
+            "flags": [
+              "team_play"
+            ]
+          }
+        },
+        {
+          "type": "thought",
+          "text": "Você viu o espaço antes de a bola chegar. O problema é que ver não é o mesmo que confiar no que se vê.",
+          "speaker": "player",
+          "when": {
+            "traits": [
+              "visao"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Próxima estação. E vamos acelerar. Quem estiver pensando no erro anterior já está atrasado.",
+          "speaker": "rafael"
+        }
+      ],
+      "next": "c03-04"
+    },
+    {
+      "id": "c03-04",
+      "title": "O erro",
+      "location": "Clube Atlântico — campo 2",
+      "time": "08h49",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 304,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "O exercício muda. Dois toques, pressão de dois marcadores, saída por um corredor estreito. Você recebe de costas e sente o zagueiro antes de vê-lo."
+        },
+        {
+          "type": "narration",
+          "text": "O primeiro toque é bom. O segundo não. A bola fica para trás e o adversário sai em velocidade."
+        },
+        {
+          "type": "narration",
+          "text": "O campo inteiro vê. Rafael não se move. André escreve. Lucas levanta a mão pedindo a bola como se o erro fosse uma oportunidade."
+        },
+        {
+          "type": "thought",
+          "text": "Todo mundo erra. O que você faz agora é o que vai ficar.",
+          "speaker": "player"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c03-own",
+          "text": "Assumir na hora. “Foi meu. Próxima eu acerto.”",
+          "next": "c03-05a",
+          "effects": [
+            "resilience_accept"
+          ]
+        },
+        {
+          "id": "c03-hide",
+          "text": "Seguir como se nada tivesse acontecido. O erro não define você.",
+          "next": "c03-05b",
+          "effects": [
+            "resilience_hide"
+          ]
+        },
+        {
+          "id": "c03-blame",
+          "text": "Apontar que o zagueiro chegou por trás. O erro não foi só seu.",
+          "next": "c03-05c",
+          "effects": [
+            "resilience_blame"
+          ]
+        }
+      ],
+      "summary": "O erro expõe uma escolha que o talento não resolve."
+    },
+    {
+      "id": "c03-05a",
+      "title": "O erro que ficou",
+      "location": "Clube Atlântico — campo 2",
+      "time": "08h51",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 305,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Você levanta a mão. A frase sai sem drama, e isso parece importante."
+        },
+        {
+          "type": "dialogue",
+          "text": "Foi meu. Próxima eu acerto.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Rafael não responde. Na repetição seguinte, você recebe no mesmo lugar, com o mesmo marcador. Dessa vez, o corpo abre antes da bola chegar."
+        },
+        {
+          "type": "dialogue",
+          "text": "Melhor.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "thought",
+          "text": "Não foi elogio. Foi registro. Você não sabia que precisava tanto de um.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c03-06"
+    },
+    {
+      "id": "c03-05b",
+      "title": "O erro escondido",
+      "location": "Clube Atlântico — campo 2",
+      "time": "08h51",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 306,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Você vira as costas para a jogada e pede a bola de novo. O rosto não entrega nada. O corpo entrega."
+        },
+        {
+          "type": "narration",
+          "text": "Na repetição seguinte, você erra por precaução. Rafael vê. André também."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você está jogando para não errar. Isso é diferente de jogar para acertar.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "thought",
+          "text": "Você queria que o erro não existisse. Agora ele existe duas vezes.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c03-06"
+    },
+    {
+      "id": "c03-05c",
+      "title": "O erro dos outros",
+      "location": "Clube Atlântico — campo 2",
+      "time": "08h51",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 307,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Você gesticula para o zagueiro, explica o contato, mostra onde o corpo dele estava. O gesto é rápido. A frase também."
+        },
+        {
+          "type": "dialogue",
+          "text": "Ele chegou por trás. Não tinha como eu ver.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Rafael espera você terminar. André para de escrever. Lucas olha para você com uma expressão que não é solidariedade."
+        },
+        {
+          "type": "dialogue",
+          "text": "Pode ser. Mas o próximo passe ainda é seu. O que você faz com ele também.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "thought",
+          "text": "Você queria dividir o peso do erro. Só conseguiu dividir a atenção.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c03-06"
+    },
+    {
+      "id": "c03-06",
+      "title": "André",
+      "location": "Clube Atlântico — arquibancada lateral",
+      "time": "09h32",
+      "background": {
+        "kind": "field",
+        "variant": "break",
+        "seed": 308,
+        "accent": "#8b8f9a"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "No intervalo, André se aproxima do bebedouro. Não parece querer conversar. Fica ao seu lado como quem espera o ônibus."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você errou de propósito na segunda repetição?",
+          "speaker": "andre"
+        },
+        {
+          "type": "narration",
+          "text": "A pergunta é feita sem acusação. Você não sabe se ele está testando você ou preenchendo uma linha do caderno."
+        },
+        {
+          "type": "dialogue",
+          "text": "Se você não passar, o que vai fazer na segunda-feira?",
+          "speaker": "andre"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c03-andre-honest",
+          "text": "Continuar jogando. Em algum lugar. Com ou sem o Atlântico.",
+          "next": "c03-07",
+          "effects": [
+            "andre_noticed"
+          ]
+        },
+        {
+          "id": "c03-andre-strategic",
+          "text": "Treinar mais. Até conseguir.",
+          "next": "c03-07",
+          "effects": [
+            "andre_curious"
+          ]
+        },
+        {
+          "id": "c03-andre-silent",
+          "text": "Não responder. Deixar a pergunta no ar.",
+          "next": "c03-07",
+          "effects": [
+            "andre_dismissed"
+          ]
+        }
+      ],
+      "summary": "André faz uma pergunta que não está no protocolo da avaliação."
+    },
+    {
+      "id": "c03-07",
+      "title": "Lucas e Gabriel",
+      "location": "Clube Atlântico — lateral do campo",
+      "time": "09h40",
+      "background": {
+        "kind": "field",
+        "variant": "break",
+        "seed": 309,
+        "accent": "#b7c6d4"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Lucas encontra Gabriel perto dos cones. A voz não é alta, mas carrega longe."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você vê o espaço e não confia. Isso não é timidez, é falta de nível.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "narration",
+          "text": "Gabriel não responde. A garrafa na mão dele começa a girar mais rápido."
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu não estou te insultando. Estou te poupando de descobrir isso na frente do treinador.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "thought",
+          "text": "Você pode deixar passar. Pode concordar. Pode ficar do lado de Gabriel. Nenhuma dessas opções é gratuita.",
+          "speaker": "player"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c03-mediate",
+          "text": "Entrar no meio e baixar o tom. “Isso não é treino de humilhação.”",
+          "next": "c03-08a",
+          "effects": [
+            "team_first"
+          ]
+        },
+        {
+          "id": "c03-side-lucas",
+          "text": "Concordar com Lucas. O nível aqui é alto, e Gabriel precisa saber.",
+          "next": "c03-08b",
+          "effects": [
+            "lucas_bond"
+          ]
+        },
+        {
+          "id": "c03-side-gabriel",
+          "text": "Ficar ao lado de Gabriel. “Ele viu. Só precisa de mais uma chance.”",
+          "next": "c03-08c",
+          "effects": [
+            "gabriel_bond"
+          ]
+        },
+        {
+          "id": "c03-self",
+          "text": "Não se envolver. Deixar Lucas e Gabriel resolverem sozinhos.",
+          "next": "c03-09",
+          "effects": [
+            "self_first"
+          ]
+        }
+      ],
+      "summary": "O conflito entre Lucas e Gabriel exige que você escolha uma posição."
+    },
+    {
+      "id": "c03-08a",
+      "title": "O meio do conflito",
+      "location": "Clube Atlântico — lateral do campo",
+      "time": "09h42",
+      "background": {
+        "kind": "field",
+        "variant": "break",
+        "seed": 310,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "dialogue",
+          "text": "Isso não é treino de humilhação. Se ele errou, o campo já cobrou. Você não precisa cobrar de novo.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Lucas te mede por um instante. Gabriel continua olhando para a garrafa."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você fala como se fosse o treinador. Ainda não é.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "dialogue",
+          "text": "Não. Só como alguém que não quer jogar com medo de errar.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Lucas não responde. Vai embora. Gabriel ergue os olhos por um segundo e volta a abaixar."
+        }
+      ],
+      "next": "c03-09"
+    },
+    {
+      "id": "c03-08b",
+      "title": "Do lado de Lucas",
+      "location": "Clube Atlântico — lateral do campo",
+      "time": "09h42",
+      "background": {
+        "kind": "field",
+        "variant": "break",
+        "seed": 311,
+        "accent": "#b7c6d4"
+      },
+      "lines": [
+        {
+          "type": "dialogue",
+          "text": "Ele tem razão. O nível aqui não espera ninguém.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Gabriel levanta a cabeça. O rosto dele não mostra raiva. Mostra confirmação. É pior."
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu sei. Não precisa repetir.",
+          "speaker": "gabriel"
+        },
+        {
+          "type": "narration",
+          "text": "Lucas assente para você, quase satisfeito. Você ganhou algo dele. Não sabe ainda o que custou."
+        }
+      ],
+      "next": "c03-09"
+    },
+    {
+      "id": "c03-08c",
+      "title": "Do lado de Gabriel",
+      "location": "Clube Atlântico — lateral do campo",
+      "time": "09h42",
+      "background": {
+        "kind": "field",
+        "variant": "break",
+        "seed": 312,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "dialogue",
+          "text": "Ele viu. Só precisa de mais uma chance. Você não precisa transformar isso em aula.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Lucas dá de ombros. “Mais uma chance” parece uma frase que ele já ouviu e não acredita."
+        },
+        {
+          "type": "dialogue",
+          "text": "Chance é o que todo mundo aqui quer. Ele que não desperdice a dele.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "narration",
+          "text": "Gabriel não diz obrigado. Mas quando você se vira, ele está mais perto do que antes."
+        }
+      ],
+      "next": "c03-09"
+    },
+    {
+      "id": "c03-09",
+      "title": "O jogo coletivo",
+      "location": "Clube Atlântico — campo 2",
+      "time": "10h02",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 313,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "O jogo reduzido começa sem apito. Rafael diz apenas: “Joguem como se o placar existisse.”"
+        },
+        {
+          "type": "narration",
+          "text": "Lucas recebe pela direita. Você centraliza. Gabriel abre na esquerda. A bola chega no seu pé."
+        },
+        {
+          "type": "narration",
+          "text": "O zagueiro fecha. Lucas pede com a mão. Gabriel está livre por um segundo, mas o corpo dele diz que não está pronto."
+        },
+        {
+          "type": "thought",
+          "text": "Você vê as duas linhas ao mesmo tempo: o passe para Lucas abre o gol; o passe para Gabriel abre outra coisa, mais difícil de medir.",
+          "speaker": "player",
+          "when": {
+            "traits": [
+              "visao"
+            ]
+          }
+        },
+        {
+          "type": "thought",
+          "text": "O campo inteiro parece esperar. Rafael não se move. André para de escrever.",
+          "speaker": "player"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c03-pass-gabriel",
+          "text": "Passar para Gabriel.",
+          "next": "c03-10a",
+          "effects": [
+            "pass_gabriel"
+          ]
+        },
+        {
+          "id": "c03-pass-lucas",
+          "text": "Passar para Lucas.",
+          "next": "c03-10b",
+          "effects": [
+            "pass_lucas"
+          ]
+        },
+        {
+          "id": "c03-shoot",
+          "text": "Chutar.",
+          "next": "c03-10c",
+          "effects": [
+            "shot_self"
+          ]
+        }
+      ],
+      "summary": "A primeira decisão dentro de campo. Nenhuma opção é isenta de custo."
+    },
+    {
+      "id": "c03-10a",
+      "title": "O passe que pesa",
+      "location": "Clube Atlântico — campo 2",
+      "time": "10h03",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 314,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Você passa para Gabriel. Ele recebe com o corpo aberto, olha o gol, e congela. O zagueiro chega. A bola sai fraca, para os pés do adversário."
+        },
+        {
+          "type": "dialogue",
+          "text": "Ele estava livre. Você viu. Ele não.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "narration",
+          "text": "Gabriel levanta a mão. “Foi minha. Foi minha.” Mas dessa vez a voz dele some no fim."
+        },
+        {
+          "type": "dialogue",
+          "text": "Gabriel. O que você viu antes de receber?",
+          "speaker": "rafael"
+        },
+        {
+          "type": "dialogue",
+          "text": "O zagueiro. Eu vi o zagueiro.",
+          "speaker": "gabriel"
+        },
+        {
+          "type": "dialogue",
+          "text": "Então você viu a coisa certa na hora errada. Presta atenção no resto.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "thought",
+          "text": "Você deu a ele a chance. Não deu a ele a confiança. São coisas diferentes.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c03-11"
+    },
+    {
+      "id": "c03-10b",
+      "title": "O passe que abre o gol",
+      "location": "Clube Atlântico — campo 2",
+      "time": "10h03",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 315,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "A bola vai no pé de Lucas antes que o zagueiro termine de decidir. Ele domina, corta e finaliza. O goleiro não alcança."
+        },
+        {
+          "type": "narration",
+          "text": "O campo explode em gritos. Lucas levanta a mão para você. Não é um gesto de amizade. É reconhecimento."
+        },
+        {
+          "type": "dialogue",
+          "text": "Boa escolha. Visão de jogo não se ensina.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "narration",
+          "text": "Gabriel ainda está livre do outro lado. Ele abaixa a mão devagar, como se estivesse se desculpando por ter pedido."
+        },
+        {
+          "type": "thought",
+          "text": "Você acertou. Então por que parece que alguém ficou para trás?",
+          "speaker": "player"
+        }
+      ],
+      "next": "c03-11"
+    },
+    {
+      "id": "c03-10c",
+      "title": "A trave",
+      "location": "Clube Atlântico — campo 2",
+      "time": "10h03",
+      "background": {
+        "kind": "field",
+        "variant": "morning",
+        "seed": 316,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Você chuta. A bola sai forte, limpa, e bate na trave com um som que atravessa o campo."
+        },
+        {
+          "type": "narration",
+          "text": "Lucas levanta os braços. Gabriel solta o ar. Rafael continua parado."
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu estava livre.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu também.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Lucas te olha por mais tempo do que o normal. Não é raiva. É cálculo."
+        },
+        {
+          "type": "dialogue",
+          "text": "Quem chutou decide se o próximo passe vai ser uma escolha ou uma desculpa.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "narration",
+          "text": "André escreve uma linha. Você não consegue ler o rosto dele."
+        }
+      ],
+      "next": "c03-11"
+    },
+    {
+      "id": "c03-11",
+      "title": "O que Rafael viu",
+      "location": "Clube Atlântico — vestiário",
+      "time": "11h16",
+      "background": {
+        "kind": "locker",
+        "variant": "afternoon",
+        "seed": 317,
+        "accent": "#8fb6c9"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "No fim do treino, Rafael chama alguns nomes. O seu é o último."
+        },
+        {
+          "type": "narration",
+          "text": "Ele espera os outros saírem antes de falar. André fica a alguns passos, sem se aproximar."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você não é o mais rápido. Não é o mais técnico. Não é o mais forte.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "narration",
+          "text": "Ele deixa as palavras no ar. Não como insulto. Como inventário."
+        },
+        {
+          "type": "dialogue",
+          "text": "Mas você presta atenção. Isso é raro. E é uma coisa que eu não posso ensinar.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "dialogue",
+          "text": "Você errou e não fugiu. Isso vale mais do que o acerto que ninguém viu.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "resilience_accept"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Você escondeu o erro. O campo viu. Eu vi. Você viu.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "resilience_hide"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Você apontou o erro dos outros. Futebol é coletivo, mas a responsabilidade também.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "resilience_blame"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Você tentou segurar o grupo. Isso não aparece no teste, mas aparece no time.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "team_first"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Você escolheu o lado do Lucas. Ele vai lembrar. Não sei se como aliado ou como dívida.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "lucas_bond"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Você escolheu o lado do Gabriel. Ele não sabe retribuir ainda. Mas sabe que você ficou.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "gabriel_bond"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "No jogo, você escolheu o passe mais fácil. Não foi covardia. Foi leitura. Mas eu quero ver o que você faz quando a leitura é mais difícil.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "pass_lucas"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Você deu uma chance ao Gabriel. Talvez ele não estivesse pronto. Ainda assim, você viu alguém além de você. Isso eu não anoto. Eu guardo.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "pass_gabriel"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Você chutou. Podia ter passado. Vai ter que decidir, na próxima vez, se foi coragem ou pressa.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "shot_self"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Amanhã a lista fica menor. Descansem. E pensem no que vocês querem que ela diga sobre vocês.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "narration",
+          "text": "Ele se vira para sair. André se aproxima."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você respondeu à minha pergunta. Não sei se acreditou na resposta. Isso também é um dado.",
+          "speaker": "andre",
+          "when": {
+            "anyFlags": [
+              "andre_noticed",
+              "andre_curious"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Você não respondeu. Tudo bem. Eu tenho tempo.",
+          "speaker": "andre",
+          "when": {
+            "flags": [
+              "andre_dismissed"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Bom treino.",
+          "speaker": "andre"
+        },
+        {
+          "type": "narration",
+          "text": "O apito de Rafael corta o campo. Amanhã, a pressão vai ser outra."
+        },
+        {
+          "type": "thought",
+          "text": "Você ainda não sabe se passou. Só sabe que voltaria amanhã, mesmo que ninguém pedisse.",
+          "speaker": "player"
+        }
+      ],
+      "summary": "Rafael não entrega uma sentença. Ele devolve o que viu."
+    }
+  ]
+}

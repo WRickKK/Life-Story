@@ -1,0 +1,989 @@
+{
+  "storyId": "rumo-a-base",
+  "fallback": "ending-b",
+  "endings": [
+    {
+      "id": "ending-a",
+      "letter": "A",
+      "title": "Uma nova oportunidade",
+      "subtitle": "O nome na lista é só o começo.",
+      "priority": 0,
+      "weights": {
+        "rafael_trust": 4,
+        "rafael_humble": 3,
+        "team_first": 2,
+        "team_play": 2,
+        "final_team": 2,
+        "final_pass_gabriel": 2,
+        "final_pass_lucas": 2,
+        "pass_gabriel": 2,
+        "pass_lucas": 2,
+        "resilience_accept": 2,
+        "mariana_honest": 2,
+        "mariana_honesty": 2,
+        "gabriel_supported": 2,
+        "lucas_respect": 2,
+        "final_humility": 2,
+        "andre_noticed": 1,
+        "first_observant": 1,
+        "remember_origin": 1,
+        "gabriel_bond": 1,
+        "family_balance": 1,
+        "final_support_gabriel": 1,
+        "final_listen_lucas": 1,
+        "self_first": -3,
+        "shot_self": -2,
+        "final_shot": -2,
+        "final_individual": -3,
+        "resilience_blame": -2,
+        "resilience_hide": -1,
+        "pressure_hide": -1,
+        "rafael_prove": -1,
+        "lucas_amused": -1,
+        "final_pride": -1
+      },
+      "start": "eA-01",
+      "scenes": [
+        {
+          "id": "eA-01",
+          "title": "O nome",
+          "location": "Clube Atlântico — corredor",
+          "time": "09h08",
+          "background": {
+            "kind": "locker",
+            "variant": "morning",
+            "seed": 701,
+            "accent": "#9fbfae"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "A porta abre. Rafael aparece com a folha na mão. Lucas e Gabriel já estão atrás dele, com expressões que não combinam com derrota."
+            },
+            {
+              "type": "dialogue",
+              "text": "A lista tem três nomes. Vocês três.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "narration",
+              "text": "O corredor explode. Os outros candidatos aplaudem por educação, depois por sinceridade. Alguém bate no seu ombro. Você não vê quem."
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu disse que você era insuportável.",
+              "speaker": "lucas"
+            },
+            {
+              "type": "dialogue",
+              "text": "E eu disse que a gente ia treinar junto.",
+              "speaker": "gabriel"
+            },
+            {
+              "type": "dialogue",
+              "text": "Não confundam a lista com o teto. Amanhã começa o trabalho de verdade.",
+              "speaker": "andre"
+            }
+          ],
+          "next": "eA-02"
+        },
+        {
+          "id": "eA-02",
+          "title": "A resposta de casa",
+          "location": "Rua do Clube Atlântico",
+          "time": "10h02",
+          "background": {
+            "kind": "street",
+            "variant": "morning",
+            "seed": 702,
+            "accent": "#d2a36a"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Você liga de pé, na calçada, com a lista dobrada no bolso. Mariana atende no terceiro toque."
+            },
+            {
+              "type": "dialogue",
+              "text": "E aí?",
+              "speaker": "mariana"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu passei.",
+              "speaker": "player"
+            },
+            {
+              "type": "narration",
+              "text": "O silêncio do outro lado dura o suficiente para você achar que a ligação caiu. Depois vem um som que pode ser risada ou choro."
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sabia. Não sabia nada, mas eu sabia.",
+              "speaker": "mariana"
+            },
+            {
+              "type": "dialogue",
+              "text": "Não foi só eu.",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sei. Mas hoje eu quero comemorar como se fosse.",
+              "speaker": "mariana"
+            }
+          ],
+          "next": "eA-03"
+        },
+        {
+          "id": "eA-03",
+          "title": "O primeiro treino",
+          "location": "Clube Atlântico — campo principal",
+          "time": "15h18",
+          "background": {
+            "kind": "field",
+            "variant": "afternoon",
+            "seed": 703,
+            "accent": "#9fbfae"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "À tarde, o campo principal já não parece o mesmo. As linhas são as mesmas, o gol é o mesmo, mas agora tem uma placa nova no vestiário com três nomes."
+            },
+            {
+              "type": "dialogue",
+              "text": "A base não é o sonho. É o começo do trabalho. Quem confundir as duas coisas não dura seis meses.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "narration",
+              "text": "Lucas faz o primeiro passe. Gabriel erra o segundo e ninguém ri. Você recebe o terceiro e sente o peso diferente."
+            },
+            {
+              "type": "dialogue",
+              "text": "Bem-vindos. Agora vocês têm algo a perder.",
+              "speaker": "andre"
+            },
+            {
+              "type": "thought",
+              "text": "Você passou. Ainda não sabe se é suficiente. Pela primeira vez, isso não parece um problema.",
+              "speaker": "player"
+            }
+          ],
+          "next": "eA-04"
+        },
+        {
+          "id": "eA-04",
+          "title": "O peso do nome",
+          "location": "Clube Atlântico — vestiário",
+          "time": "18h41",
+          "background": {
+            "kind": "locker",
+            "variant": "evening",
+            "seed": 704,
+            "accent": "#8fb6c9"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "No fim do dia, você volta ao corredor. A lista ainda está na parede. Seu nome está nela, impresso, definitivo."
+            },
+            {
+              "type": "narration",
+              "text": "Você tira uma foto. Não para postar. Para lembrar que a resposta existiu."
+            },
+            {
+              "type": "dialogue",
+              "text": "Não vai ficar aí a noite toda. Amanhã tem treino às sete.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sei. Só estou...",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sei. Também fiquei.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "thought",
+              "text": "A lista não diz que você venceu. Diz que você pode continuar. Por enquanto, é o suficiente.",
+              "speaker": "player"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "letter": "A",
+        "eyebrow": "Final A",
+        "title": "Uma nova oportunidade",
+        "text": "Você foi selecionado. O sonho ganhou um endereço, uma rotina e um peso novo. A base não é o fim da caminhada. É o primeiro lugar onde alguém vai cobrar de você o que você ainda não sabe fazer.",
+        "tone": "esperança"
+      }
+    },
+    {
+      "id": "ending-b",
+      "letter": "B",
+      "title": "Ainda não é o fim",
+      "subtitle": "A lista não fecha todas as portas.",
+      "priority": 1,
+      "weights": {
+        "rafael_observed": 5,
+        "final_humility": 4,
+        "resilience_accept": 3,
+        "rafael_trust": 2,
+        "andre_curious": 3,
+        "pressure_open": 3,
+        "mariana_honest": 2,
+        "safe_play": 2,
+        "final_safe": 2,
+        "self_doubt": 2,
+        "goal_focus": 2,
+        "first_honest": 2,
+        "final_focus": 2,
+        "andre_noticed": 1,
+        "gabriel_trust": 1,
+        "mariana_honesty": 1,
+        "team_play": 1,
+        "team_first": 1,
+        "final_listen_lucas": 1,
+        "final_friend_gabriel": 1,
+        "resilience_hide": 1,
+        "resilience_blame": -1,
+        "pressure_hide": -1,
+        "self_first": -1,
+        "shot_self": -1,
+        "final_pride": -1
+      },
+      "start": "eB-01",
+      "scenes": [
+        {
+          "id": "eB-01",
+          "title": "A lista",
+          "location": "Clube Atlântico — corredor",
+          "time": "09h08",
+          "background": {
+            "kind": "locker",
+            "variant": "morning",
+            "seed": 711,
+            "accent": "#8b8f9a"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Rafael lê os nomes sem pressa. Lucas. Gabriel. Mais um candidato que você mal conhece. Depois ele para."
+            },
+            {
+              "type": "dialogue",
+              "text": "É isso. A lista está fechada.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "narration",
+              "text": "O corredor não explode. As pessoas se movem em silêncio. Gabriel olha para você, dá um passo, mas Lucas segura o braço dele."
+            },
+            {
+              "type": "dialogue",
+              "text": "Não. Deixa ele.",
+              "speaker": "lucas"
+            },
+            {
+              "type": "thought",
+              "text": "Seu nome não está na lista. O mundo não acabou. Só ficou muito quieto.",
+              "speaker": "player"
+            }
+          ],
+          "next": "eB-02"
+        },
+        {
+          "id": "eB-02",
+          "title": "A conversa",
+          "location": "Clube Atlântico — sala técnica",
+          "time": "09h31",
+          "background": {
+            "kind": "locker",
+            "variant": "morning",
+            "seed": 712,
+            "accent": "#8fb6c9"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Rafael te chama antes de você sair. André está na sala, com o caderno aberto na sua página."
+            },
+            {
+              "type": "dialogue",
+              "text": "Você não foi escolhido. Não porque faltou talento. Faltou tempo. Faltou corpo. Faltou uma coisa que eu não consigo ensinar em três dias.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "dialogue",
+              "text": "Você leu o jogo melhor do que metade dos que ficaram. Isso não se perde.",
+              "speaker": "rafael",
+              "when": {
+                "flags": [
+                  "rafael_observed"
+                ]
+              }
+            },
+            {
+              "type": "dialogue",
+              "text": "Você errou e não fugiu. Para mim, isso vale mais do que a lista.",
+              "speaker": "rafael",
+              "when": {
+                "flags": [
+                  "resilience_accept"
+                ]
+              }
+            },
+            {
+              "type": "dialogue",
+              "text": "Você me perguntou a verdade sobre a lista. Eu não esqueço quem faz as perguntas certas.",
+              "speaker": "rafael",
+              "when": {
+                "flags": [
+                  "pressure_open"
+                ]
+              }
+            },
+            {
+              "type": "dialogue",
+              "text": "Você tem dezessete anos. A base não é o único caminho. Se quiser, eu te aviso quando abrir outra peneira.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu anotei seu nome. Não é uma promessa. É um lembrete.",
+              "speaker": "andre"
+            }
+          ],
+          "next": "eB-03"
+        },
+        {
+          "id": "eB-03",
+          "title": "Casa",
+          "location": "Casa",
+          "time": "12h14",
+          "background": {
+            "kind": "home",
+            "variant": "afternoon",
+            "seed": 713,
+            "accent": "#c38f5b"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Mariana está na cozinha quando você chega. Ela não pergunta. Só coloca um prato na mesa."
+            },
+            {
+              "type": "dialogue",
+              "text": "Não passei.",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sei. O Gabriel me mandou mensagem.",
+              "speaker": "mariana"
+            },
+            {
+              "type": "narration",
+              "text": "Você senta. O prato está quente. Você não consegue comer."
+            },
+            {
+              "type": "dialogue",
+              "text": "Ainda não é o fim.",
+              "speaker": "mariana"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sei. Mas dói.",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Dói porque importa. Não porque acabou.",
+              "speaker": "mariana"
+            }
+          ],
+          "next": "eB-04"
+        },
+        {
+          "id": "eB-04",
+          "title": "O convite",
+          "location": "Rua de casa",
+          "time": "19h47",
+          "background": {
+            "kind": "street",
+            "variant": "evening",
+            "seed": 714,
+            "accent": "#d2a36a"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "À noite, o telefone vibra. É Rafael. Não é uma mensagem de consolo. É uma data: uma nova avaliação, daqui a seis meses, com outro olhar."
+            },
+            {
+              "type": "dialogue",
+              "text": "Não é uma vaga. É uma porta. Se você quiser, treina para atravessar.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "narration",
+              "text": "Você responde que vai pensar. Sabe que já pensou."
+            },
+            {
+              "type": "thought",
+              "text": "A lista não tinha o seu nome. Ainda. Isso muda tudo e não muda nada.",
+              "speaker": "player"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "letter": "B",
+        "eyebrow": "Final B",
+        "title": "Ainda não é o fim",
+        "text": "Você não foi selecionado. Rafael e André viram algo que não cabia na lista, e deixaram uma porta entreaberta. O sonho não foi confirmado. Também não foi enterrado. Agora depende de você continuar sem a certeza de que vai dar certo.",
+        "tone": "melancolia esperançosa"
+      }
+    },
+    {
+      "id": "ending-c",
+      "letter": "C",
+      "title": "O sonho continua fora dali",
+      "subtitle": "Nem toda resposta cabe em uma lista.",
+      "priority": 2,
+      "weights": {
+        "goal_focus": 3,
+        "self_path": 3,
+        "self_focused": 2,
+        "final_individual": 2,
+        "shot_self": 2,
+        "final_shot": 2,
+        "risk_play": 2,
+        "final_risk": 2,
+        "self_doubt": 3,
+        "remember_origin": 2,
+        "extra_training": 2,
+        "training_extra": 2,
+        "final_focus": 1,
+        "final_solitude": 1,
+        "rafael_prove": 1,
+        "lucas_amused": 1,
+        "gabriel_ease": 1,
+        "mariana_promise": 1,
+        "team_first": -1,
+        "rafael_trust": -2,
+        "final_team": -2
+      },
+      "start": "eC-01",
+      "scenes": [
+        {
+          "id": "eC-01",
+          "title": "A lista",
+          "location": "Clube Atlântico — corredor",
+          "time": "09h08",
+          "background": {
+            "kind": "locker",
+            "variant": "morning",
+            "seed": 721,
+            "accent": "#8b8f9a"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Os três nomes são lidos. Nenhum é o seu. Lucas e Gabriel se olham, mas não comemoram na sua frente."
+            },
+            {
+              "type": "narration",
+              "text": "Você pega a mochila antes que alguém diga alguma coisa. O corredor parece mais longo do que era."
+            },
+            {
+              "type": "dialogue",
+              "text": "Você vai continuar?",
+              "speaker": "lucas"
+            },
+            {
+              "type": "dialogue",
+              "text": "Não sei. Hoje não.",
+              "speaker": "player"
+            }
+          ],
+          "next": "eC-02"
+        },
+        {
+          "id": "eC-02",
+          "title": "O silêncio de Rafael",
+          "location": "Clube Atlântico — portão principal",
+          "time": "09h24",
+          "background": {
+            "kind": "gate",
+            "variant": "morning",
+            "seed": 722,
+            "accent": "#a9b8c4"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Rafael te alcança no portão. Não tenta impedir você de sair. Só fica ao lado, como fez no primeiro dia."
+            },
+            {
+              "type": "dialogue",
+              "text": "A lista não decide se você joga. Só decide onde, por enquanto.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sei. Mas eu queria que decidisse.",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu também. Por muito tempo.",
+              "speaker": "rafael"
+            },
+            {
+              "type": "narration",
+              "text": "Ele volta para dentro. Você fica no portão até o ônibus chegar."
+            }
+          ],
+          "next": "eC-03"
+        },
+        {
+          "id": "eC-03",
+          "title": "Outro campo",
+          "location": "Bairro — campo de várzea",
+          "time": "16h36",
+          "background": {
+            "kind": "field",
+            "variant": "afternoon",
+            "seed": 723,
+            "accent": "#c9aa79"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "No fim da tarde, você passa pelo campo de várzea do bairro. Um time de adultos treina sem uniforme. O técnico grita nomes que ninguém ali parece ter escolhido."
+            },
+            {
+              "type": "narration",
+              "text": "Você fica olhando. Um dos jogadores chuta a bola para fora. Ela para no seu pé."
+            },
+            {
+              "type": "narration",
+              "text": "“Joga?”, ele pergunta, com a voz rouca."
+            },
+            {
+              "type": "narration",
+              "text": "Não é Rafael. É só um homem de boné, com a voz rouca. Você devolve a bola. Ele devolve o convite."
+            },
+            {
+              "type": "narration",
+              "text": "Você entra. O campo é pior. O adversário é mais velho. Ninguém está avaliando. Pela primeira vez em dias, você joga sem pensar na lista."
+            }
+          ],
+          "next": "eC-04"
+        },
+        {
+          "id": "eC-04",
+          "title": "A escolha",
+          "location": "Bairro — campo de várzea",
+          "time": "18h02",
+          "background": {
+            "kind": "field",
+            "variant": "evening",
+            "seed": 724,
+            "accent": "#d2a36a"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "No fim do treino, o homem de boné pergunta se você volta amanhã. Você diz que sim antes de pensar."
+            },
+            {
+              "type": "narration",
+              "text": "“Aqui não tem base, nem peneira, nem lista. Tem jogo. Se você quiser, o jogo é seu.”"
+            },
+            {
+              "type": "narration",
+              "text": "Você não sabe se aquilo é um recomeço ou uma despedida. Talvez seja as duas coisas."
+            },
+            {
+              "type": "thought",
+              "text": "O Atlântico disse não. O futebol ainda não disse nada. Você decide continuar ouvindo.",
+              "speaker": "player"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "letter": "C",
+        "eyebrow": "Final C",
+        "title": "O sonho continua fora dali",
+        "text": "O Atlântico não era o único lugar onde o futebol existia. Você escolheu continuar jogando por outro caminho, menor e mais seu. Não há garantia de futuro. Há jogo amanhã, e pela primeira vez isso basta.",
+        "tone": "recomeço"
+      }
+    },
+    {
+      "id": "ending-d",
+      "letter": "D",
+      "title": "Uma porta inesperada",
+      "subtitle": "O Atlântico disse não. Outro clube disse talvez.",
+      "priority": 3,
+      "weights": {
+        "andre_curious": 6,
+        "andre_noticed": 5,
+        "lucas_amused": 2,
+        "lucas_challenged": 2,
+        "first_confident": 2,
+        "shot_self": 3,
+        "final_shot": 3,
+        "risk_play": 3,
+        "self_first": 3,
+        "final_individual": 3,
+        "final_pride": 1,
+        "final_rival_lucas": 1,
+        "rafael_prove": 1,
+        "gabriel_ease": 1,
+        "final_solitude": 1,
+        "rafael_trust": -1,
+        "team_play": -1,
+        "final_team": -1
+      },
+      "start": "eD-01",
+      "scenes": [
+        {
+          "id": "eD-01",
+          "title": "A lista",
+          "location": "Clube Atlântico — corredor",
+          "time": "09h08",
+          "background": {
+            "kind": "locker",
+            "variant": "morning",
+            "seed": 731,
+            "accent": "#8b8f9a"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Rafael lê os três nomes. O seu não está entre eles. Você já sabia antes de ele terminar. O corpo sabe antes da cabeça."
+            },
+            {
+              "type": "narration",
+              "text": "Você pega a mochila e vai embora sem esperar os cumprimentos. Na porta, uma mão toca o seu ombro."
+            },
+            {
+              "type": "dialogue",
+              "text": "Não tão rápido.",
+              "speaker": "andre"
+            }
+          ],
+          "next": "eD-02"
+        },
+        {
+          "id": "eD-02",
+          "title": "André",
+          "location": "Clube Atlântico — portão lateral",
+          "time": "09h26",
+          "background": {
+            "kind": "gate",
+            "variant": "morning",
+            "seed": 732,
+            "accent": "#8fb6c9"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "André não está com o caderno. É a primeira vez que você o vê sem alguma coisa para anotar."
+            },
+            {
+              "type": "dialogue",
+              "text": "O Atlântico não tem espaço para você agora. Isso não é uma avaliação de talento. É uma questão de vaga.",
+              "speaker": "andre"
+            },
+            {
+              "type": "dialogue",
+              "text": "Você está me dizendo isso por quê?",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Porque eu tenho uma pergunta. Você aceitaria treinar em um clube parceiro? Não é garantia. É uma porta.",
+              "speaker": "andre"
+            },
+            {
+              "type": "narration",
+              "text": "Você olha para o portão do Atlântico. Depois para André. O mundo parece ter mudado de lugar sem aviso."
+            }
+          ],
+          "next": "eD-03"
+        },
+        {
+          "id": "eD-03",
+          "title": "A proposta",
+          "location": "Rua do Clube Atlântico",
+          "time": "10h12",
+          "background": {
+            "kind": "street",
+            "variant": "morning",
+            "seed": 733,
+            "accent": "#d2a36a"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "André explica: um clube menor, na mesma cidade, com estrutura simples e um treinador que gosta de jogadores que arriscam. Nada de promessa. Nada de contrato grande."
+            },
+            {
+              "type": "dialogue",
+              "text": "Por que eu?",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Porque você arrisca. E porque eu quero ver o que acontece quando alguém te dá uma segunda chance.",
+              "speaker": "andre"
+            },
+            {
+              "type": "dialogue",
+              "text": "Você está me oferecendo uma segunda chance ou um experimento?",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "As duas coisas. A diferença é o que você faz com ela.",
+              "speaker": "andre"
+            }
+          ],
+          "next": "eD-04"
+        },
+        {
+          "id": "eD-04",
+          "title": "A escolha",
+          "location": "Clube Atlântico — portão lateral",
+          "time": "11h04",
+          "background": {
+            "kind": "gate",
+            "variant": "morning",
+            "seed": 734,
+            "accent": "#8fb6c9"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Você pensa em Lucas, que ficou. Em Gabriel, que ficou. Em Rafael, que disse que a lista não era o teto. Em Mariana, que vai perguntar se você está bem."
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu aceito. Mas não vou esquecer que o Atlântico disse não.",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Bom. Quem esquece fica confortável. Confortável não treina.",
+              "speaker": "andre"
+            },
+            {
+              "type": "narration",
+              "text": "André estende a mão. Você aperta. A lista do Atlântico ficou para trás, mas o futebol não."
+            },
+            {
+              "type": "thought",
+              "text": "A porta não era a que você esperava. Mas estava aberta.",
+              "speaker": "player"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "letter": "D",
+        "eyebrow": "Final D",
+        "title": "Uma porta inesperada",
+        "text": "O Atlântico não era o único clube com olhos. André viu algo em você que não cabia na lista e abriu uma porta menor, mais incerta e mais honesta. Não é o sonho realizado. É uma chance de continuar tentando por outro caminho.",
+        "tone": "oportunidade"
+      }
+    },
+    {
+      "id": "ending-e",
+      "letter": "E",
+      "title": "Escolher outro caminho",
+      "subtitle": "Nem todo sonho precisa ser o único.",
+      "priority": 4,
+      "weights": {
+        "family_balance": 5,
+        "home_duty": 5,
+        "rest_needed": 4,
+        "rest_choice": 4,
+        "mariana_honest_fear": 4,
+        "mariana_honesty": 2,
+        "mariana_honest": 2,
+        "self_doubt": 2,
+        "pressure_hide": 1,
+        "gabriel_distance": 1,
+        "final_solitude": 1,
+        "final_silence": 1,
+        "self_path": 1,
+        "goal_focus": -4,
+        "extra_training": -2,
+        "training_extra": -2,
+        "risk_play": -1,
+        "final_risk": -2,
+        "final_team": -1
+      },
+      "start": "eE-01",
+      "scenes": [
+        {
+          "id": "eE-01",
+          "title": "A lista",
+          "location": "Clube Atlântico — corredor",
+          "time": "09h08",
+          "background": {
+            "kind": "locker",
+            "variant": "morning",
+            "seed": 741,
+            "accent": "#8b8f9a"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Seu nome não está na lista. Você espera sentir o chão sumir. Em vez disso, sente uma coisa estranha: alívio."
+            },
+            {
+              "type": "narration",
+              "text": "O alívio vem com culpa. Você passou dias correndo atrás daquela folha. Agora que ela disse não, uma parte de você respira."
+            },
+            {
+              "type": "thought",
+              "text": "Talvez você estivesse correndo para provar algo que nem era seu.",
+              "speaker": "player"
+            }
+          ],
+          "next": "eE-02"
+        },
+        {
+          "id": "eE-02",
+          "title": "Casa",
+          "location": "Casa",
+          "time": "11h38",
+          "background": {
+            "kind": "home",
+            "variant": "morning",
+            "seed": 742,
+            "accent": "#c9aa79"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "Mariana está em casa. Você não precisou ligar. Ela já sabia pelo silêncio da sua voz."
+            },
+            {
+              "type": "dialogue",
+              "text": "Não passei.",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sei.",
+              "speaker": "mariana"
+            },
+            {
+              "type": "narration",
+              "text": "Ela não oferece uma frase pronta. Só senta ao seu lado. O silêncio dela é diferente do silêncio do clube. Não cobra nada."
+            },
+            {
+              "type": "dialogue",
+              "text": "Você pode continuar sem isso. Você sabe disso, né?",
+              "speaker": "mariana"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sei. Mas eu queria.",
+              "speaker": "player"
+            }
+          ],
+          "next": "eE-03"
+        },
+        {
+          "id": "eE-03",
+          "title": "A conversa",
+          "location": "Casa",
+          "time": "16h02",
+          "background": {
+            "kind": "home",
+            "variant": "afternoon",
+            "seed": 743,
+            "accent": "#c38f5b"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "À tarde, vocês conversam de verdade. Não sobre a lista. Sobre o que vem depois dela."
+            },
+            {
+              "type": "dialogue",
+              "text": "Talvez eu tenha corrido para provar algo para você.",
+              "speaker": "player"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu nunca pedi isso. Eu só não queria que você apostasse tudo em uma coisa só.",
+              "speaker": "mariana"
+            },
+            {
+              "type": "dialogue",
+              "text": "Eu sei. Agora eu também não quero.",
+              "speaker": "player"
+            },
+            {
+              "type": "narration",
+              "text": "Vocês falam de estudo, de trabalho, de um time de bairro que treina às terças. Não é uma rendição. É uma escolha com os olhos abertos."
+            }
+          ],
+          "next": "eE-04"
+        },
+        {
+          "id": "eE-04",
+          "title": "Outro caminho",
+          "location": "Bairro — rua de casa",
+          "time": "18h57",
+          "background": {
+            "kind": "street",
+            "variant": "evening",
+            "seed": 744,
+            "accent": "#d2a36a"
+          },
+          "lines": [
+            {
+              "type": "narration",
+              "text": "No fim do dia, você passa pela praça. Um grupo de crianças joga bola entre duas árvores. A bola cai no seu pé."
+            },
+            {
+              "type": "narration",
+              "text": "Você devolve. Uma delas pergunta se você joga. Você diz que sim. Elas abrem espaço."
+            },
+            {
+              "type": "narration",
+              "text": "O campo não tem lista, nem técnico, nem André. Tem só o som da bola e gente querendo jogar."
+            },
+            {
+              "type": "thought",
+              "text": "Você não desistiu do futebol. Desistiu de deixar que ele decidisse o seu valor.",
+              "speaker": "player"
+            }
+          ]
+        }
+      ],
+      "final": {
+        "letter": "E",
+        "eyebrow": "Final E",
+        "title": "Escolher outro caminho",
+        "text": "Você não foi selecionado. Em vez de transformar isso em uma sentença, escolheu olhar para a vida que continuava fora do clube. O futebol não desapareceu. Só deixou de ser a única prova de que você valia alguma coisa.",
+        "tone": "aceitação"
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "rumo-a-base",
+  "order": 1,
+  "title": "Rumo à Base",
+  "tagline": "O sonho não cabe em noventa minutos.",
+  "category": "Esporte / Futebol",
+  "description": "Um jovem jogador busca uma oportunidade para entrar em uma categoria de base e transformar seu sonho em realidade.",
+  "objective": "Conquistar uma vaga entre os escolhidos na peneira do Clube Atlântico e dar o primeiro passo rumo ao futebol profissional.",
+  "duration": "6 capítulos",
+  "durationShort": "6 capítulos",
+  "availability": "available",
+  "availabilityLabel": "Disponível",
+  "ageRange": {
+    "min": 16,
+    "max": 21
+  },
+  "cover": {
+    "scene": "stadium",
+    "variant": "night",
+    "accent": "#7fb6d9",
+    "seed": 7
+  },
+  "intro": [
+    "Toda manhã, antes do sol, a cidade ainda parece adormecida. É nesse silêncio que você calça as chuteiras e sai para treinar. A rua é irregular, o campo do bairro não tem rede e ninguém aplaude. Mesmo assim, você volta todos os dias.",
+    "Agora, uma porta se abre. O Clube Atlântico abriu inscrições para a peneira de base, e jovens de toda a região vão disputar poucas vagas. Entre você e o sonho existe uma seleção, dezenas de jogadores e uma pergunta que não sai da sua cabeça: e se eu não for bom o bastante?"
+  ],
+  "context": "Você cresceu ouvindo histórias de jogadores que saíram do anonimato para os grandes estádios. Sua família sempre apoiou o sonho com o que podia: um par de chuteiras no aniversário, uma carona antes do amanhecer, um silêncio respeitoso nos dias difíceis. Ninguém prometeu que seria fácil.",
+  "characterBrief": "Um jovem jogador no começo da caminhada, dividido entre a confiança de quem treinou a vida inteira e o medo de nunca ter sido realmente visto.",
+  "journey": {
+    "setting": "Cidade litorânea de Porto Claro",
+    "tone": "Superação, disciplina e amadurecimento",
+    "opening": "O portão do centro de treinamento se abre. Do outro lado, o campo ainda está coberto pela neblina — e alguém, ao longe, já aquece uma bola com a calma de quem sabe que será observado.",
+    "promise": "Seis capítulos separam você de uma decisão que pode mudar tudo. Mas antes do primeiro apito, será preciso descobrir que tipo de jogador você escolhe ser.",
+    "chapters": 6,
+    "endings": 5
+  },
+  "origins": [
+    {
+      "id": "periferia",
+      "name": "Periferia",
+      "description": "Aprendeu a jogar nas ruas, onde cada espaço vale ouro.",
+      "note": "Criatividade e leitura de jogo"
+    },
+    {
+      "id": "interior",
+      "name": "Interior",
+      "description": "Cresceu em campos de terra, longe dos olheiros e das câmeras.",
+      "note": "Resistência e futebol direto"
+    },
+    {
+      "id": "escola",
+      "name": "Escola de futebol",
+      "description": "Passou a infância entre cones, coletes e métodos de treino.",
+      "note": "Técnica e disciplina"
+    },
+    {
+      "id": "familia",
+      "name": "Família de jogadores",
+      "description": "O futebol sempre foi a linguagem de casa.",
+      "note": "Compostura e herança"
+    }
+  ],
+  "traits": [
+    {
+      "id": "determinacao",
+      "name": "Determinação",
+      "description": "Você não recua diante do primeiro não.",
+      "icon": "flame"
+    },
+    {
+      "id": "visao",
+      "name": "Visão de jogo",
+      "description": "Enxerga a jogada antes de a bola chegar.",
+      "icon": "eye"
+    },
+    {
+      "id": "disciplina",
+      "name": "Disciplina",
+      "description": "Faz o básico bem feito, mesmo quando ninguém vê.",
+      "icon": "target"
+    },
+    {
+      "id": "lideranca",
+      "name": "Liderança",
+      "description": "Sua presença muda o ritmo de quem está ao lado.",
+      "icon": "star"
+    },
+    {
+      "id": "humildade",
+      "name": "Humildade",
+      "description": "Sabe ouvir antes de responder e aprender antes de provar.",
+      "icon": "wave"
+    },
+    {
+      "id": "coragem",
+      "name": "Coragem",
+      "description": "Prefere arriscar o erro a viver a dúvida.",
+      "icon": "mountain"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "number": 1,
+      "title": "Antes do primeiro apito",
+      "tagline": "Toda história começa antes do primeiro toque na bola.",
+      "summary": "A rotina, a família, a confirmação e o primeiro olhar para o tamanho do sonho.",
+      "available": true
+    },
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "title": "Um campo cheio de sonhos",
+      "tagline": "Competir também é descobrir como se posicionar.",
+      "summary": "O portão se abre. Gabriel, Lucas, Rafael e André entram na sua história.",
+      "available": true
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "title": "O que os olhos não veem",
+      "tagline": "Talento chama atenção. Caráter decide o que fica.",
+      "summary": "Treinos, erros, escolhas coletivas e a primeira medida real da competição.",
+      "available": true
+    },
+    {
+      "id": "chapter-04",
+      "number": 4,
+      "title": "O peso de continuar",
+      "tagline": "Nem toda pressão vem do campo.",
+      "summary": "A casa, os amigos, os boatos e o que você escolhe carregar até o último dia.",
+      "available": true
+    },
+    {
+      "id": "chapter-05",
+      "number": 5,
+      "title": "A última avaliação",
+      "tagline": "Uma atuação pode abrir uma porta. A trajetória diz se você merece entrar.",
+      "summary": "A partida decisiva. O resultado fica para amanhã.",
+      "available": true
+    },
+    {
+      "id": "chapter-06",
+      "number": 6,
+      "title": "O nome na lista",
+      "tagline": "O resultado muda o futuro. Não apaga o caminho.",
+      "summary": "A espera termina. Cinco caminhos possíveis, todos nascidos da sua trajetória.",
+      "available": true
+    }
+  ]
+}

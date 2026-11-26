@@ -1,0 +1,641 @@
+{
+  "storyId": "rumo-a-base",
+  "description": "Registro das flags narrativas de Rumo à Base. Cada escolha altera o imediato, o que retorna depois, a leitura dos personagens e a resolução final.",
+  "categories": {
+    "immediate": "Efeito visível na cena ou no capítulo em que a escolha acontece.",
+    "later": "Efeito que retorna em um capítulo posterior.",
+    "relational": "Muda a leitura de um personagem sobre você.",
+    "family": "Muda o peso da vida fora do campo, especialmente a relação com Mariana.",
+    "performance": "Muda a leitura técnica ou tática do seu jogo.",
+    "narrative": "Muda o tom, a informação disponível ou o caminho da cena.",
+    "final": "Alimenta a pontuação oculta que resolve o final."
+  },
+  "flags": {
+    "mariana_honesty": {
+      "chapter": "chapter-01",
+      "categories": ["relational", "later", "final"],
+      "label": "Honestidade com Mariana",
+      "immediate": "Mariana sabe que o medo existe e que você não vai desistir por causa dele.",
+      "later": "A conversa deixa espaço para a verdade voltar no Capítulo IV.",
+      "finalImpact": "Pode pesar nos finais A e E."
+    },
+    "mariana_guarded": {
+      "chapter": "chapter-01",
+      "categories": ["relational", "later"],
+      "label": "Cautela com Mariana",
+      "immediate": "Você finge que a seleção é pouca coisa; Mariana finge acreditar.",
+      "later": "A distância emocional volta na véspera.",
+      "finalImpact": "Pode pesar no final B."
+    },
+    "mariana_honest_fear": {
+      "chapter": "chapter-01",
+      "categories": ["relational", "later", "final"],
+      "label": "Medo admitido",
+      "immediate": "Você pergunta se está perdendo tempo e ouve a verdade de Mariana.",
+      "later": "O medo dela se torna parte da pressão do Capítulo IV.",
+      "finalImpact": "Pode pesar nos finais B e E."
+    },
+    "extra_training": {
+      "chapter": "chapter-01",
+      "categories": ["narrative", "later"],
+      "label": "Treino extra antes da seleção",
+      "immediate": "Você chega ao clube com o corpo cansado.",
+      "later": "O cansaço cobra no circuito do Capítulo III.",
+      "finalImpact": "Pode pesar no final C."
+    },
+    "rest_needed": {
+      "chapter": "chapter-01",
+      "categories": ["narrative", "later", "final"],
+      "label": "Descanso antes da seleção",
+      "immediate": "Você guarda energia para chegar inteiro.",
+      "later": "Você aguenta melhor a pressão dos capítulos finais.",
+      "finalImpact": "Pode pesar no final B."
+    },
+    "family_balance": {
+      "chapter": "chapter-01",
+      "categories": ["family", "later", "final"],
+      "label": "Tempo com Mariana",
+      "immediate": "Você ajuda Mariana antes de sair.",
+      "later": "A casa entra definitivamente no Capítulo IV.",
+      "finalImpact": "Pode pesar no final E."
+    },
+    "remember_origin": {
+      "chapter": "chapter-01",
+      "categories": ["narrative", "later", "final"],
+      "label": "Origem lembrada",
+      "immediate": "Você leva de casa mais do que a mochila.",
+      "later": "A origem volta na conversa com Rafael.",
+      "finalImpact": "Pode pesar nos finais A e C."
+    },
+    "goal_focus": {
+      "chapter": "chapter-01",
+      "categories": ["narrative", "later", "final"],
+      "label": "Foco no objetivo",
+      "immediate": "Você escolhe pensar na seleção acima de tudo.",
+      "later": "A pressão aumenta quando a vida fora do campo cobra.",
+      "finalImpact": "Pode pesar no final C."
+    },
+    "self_doubt": {
+      "chapter": "chapter-01",
+      "categories": ["narrative", "later", "final"],
+      "label": "Dúvida sobre si",
+      "immediate": "A pergunta “e se eu não for suficiente?” fica no ar.",
+      "later": "A dúvida volta nos momentos de decisão.",
+      "finalImpact": "Pode pesar nos finais B e C."
+    },
+    "first_confident": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Confiança no primeiro dia",
+      "immediate": "Você entra no clube como se o lugar já fosse seu.",
+      "later": "Lucas e André notam a confiança.",
+      "finalImpact": "Pode pesar no final D."
+    },
+    "first_observant": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Observação antes da ação",
+      "immediate": "Você lê o ambiente antes de falar.",
+      "later": "Rafael valoriza sua leitura de jogo.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "first_honest": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Nervosismo admitido",
+      "immediate": "Você não esconde o que sente no primeiro dia.",
+      "later": "Gabriel se identifica com você.",
+      "finalImpact": "Pode pesar no final B."
+    },
+    "gabriel_open": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Gabriel se abriu",
+      "immediate": "Gabriel fala com você sem se proteger.",
+      "later": "Ele confia mais em você no Capítulo IV.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "gabriel_curious": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Gabriel curioso",
+      "immediate": "Gabriel quer entender por que você está ali.",
+      "later": "Ele procura você quando o boato aparece.",
+      "finalImpact": "Pode pesar no final B."
+    },
+    "gabriel_ease": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Gabriel à vontade",
+      "immediate": "Gabriel relaxa perto de você.",
+      "later": "A parceria cresce no Capítulo V.",
+      "finalImpact": "Pode pesar no final A."
+    },
+    "lucas_respect": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Respeito de Lucas",
+      "immediate": "Lucas passa a te tratar como alguém do nível dele.",
+      "later": "Ele oferece uma leitura tática no Capítulo V.",
+      "finalImpact": "Pode pesar nos finais A e D."
+    },
+    "lucas_amused": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Lucas se diverte",
+      "immediate": "Lucas acha sua ousadia interessante.",
+      "later": "A rivalidade fica mais afiada e mais pessoal.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "lucas_challenged": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Lucas desafiado",
+      "immediate": "Lucas sente que precisa responder à altura.",
+      "later": "Ele treina mais duro e cobra mais de você.",
+      "finalImpact": "Pode pesar no final D."
+    },
+    "rafael_humble": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Humildade diante de Rafael",
+      "immediate": "Rafael vê alguém que aceita ser corrigido.",
+      "later": "Ele testa sua consistência no Capítulo IV.",
+      "finalImpact": "Pode pesar no final A."
+    },
+    "rafael_prove": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Vontade de provar",
+      "immediate": "Rafael vê alguém tentando provar algo.",
+      "later": "Ele cobra maturidade quando o erro aparece.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "rafael_observed": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Rafael observou você",
+      "immediate": "Rafael registra sua leitura de jogo.",
+      "later": "Ele te observa de perto no Capítulo IV.",
+      "finalImpact": "Pode pesar no final B."
+    },
+    "gabriel_supported": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later", "final"],
+      "label": "Apoio a Gabriel",
+      "immediate": "Você apoia Gabriel no primeiro dia.",
+      "later": "Ele retribui no Capítulo V.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "lucas_challenged_drill": {
+      "chapter": "chapter-02",
+      "categories": ["relational", "later"],
+      "label": "Lucas elevou o nível",
+      "immediate": "O treino com Lucas fica mais físico.",
+      "later": "A disputa se intensifica no Capítulo III.",
+      "finalImpact": "Pode pesar no final D."
+    },
+    "self_focused": {
+      "chapter": "chapter-02",
+      "categories": ["narrative", "later", "final"],
+      "label": "Foco em si",
+      "immediate": "Você escolhe não se envolver no conflito dos outros.",
+      "later": "A solidão cresce nos capítulos finais.",
+      "finalImpact": "Pode pesar no final C."
+    },
+    "risk_play": {
+      "chapter": "chapter-03",
+      "categories": ["performance", "later", "final"],
+      "label": "Jogo de risco",
+      "immediate": "Você arrisca no circuito técnico.",
+      "later": "Rafael cobra decisão sob pressão.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "safe_play": {
+      "chapter": "chapter-03",
+      "categories": ["performance", "later", "final"],
+      "label": "Jogo seguro",
+      "immediate": "Você não erra, mas também não se destaca.",
+      "later": "André quer ver mais no jogo final.",
+      "finalImpact": "Pode pesar no final B."
+    },
+    "team_play": {
+      "chapter": "chapter-03",
+      "categories": ["performance", "relational", "final"],
+      "label": "Jogo coletivo",
+      "immediate": "Você escolhe o passe certo no circuito.",
+      "later": "O grupo responde melhor no Capítulo V.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "resilience_accept": {
+      "chapter": "chapter-03",
+      "categories": ["relational", "later", "final"],
+      "label": "Erro assumido",
+      "immediate": "Você assume o erro diante do campo.",
+      "later": "Rafael confia mais em você.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "resilience_hide": {
+      "chapter": "chapter-03",
+      "categories": ["narrative", "later", "final"],
+      "label": "Erro escondido",
+      "immediate": "Você tenta seguir como se nada tivesse acontecido.",
+      "later": "O erro volta na avaliação final.",
+      "finalImpact": "Pode pesar no final B."
+    },
+    "resilience_blame": {
+      "chapter": "chapter-03",
+      "categories": ["relational", "later", "final"],
+      "label": "Erro dividido",
+      "immediate": "Você aponta o contexto e o erro dos outros.",
+      "later": "Rafael desconfia da sua responsabilidade.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "andre_noticed": {
+      "chapter": "chapter-03",
+      "categories": ["relational", "later", "final"],
+      "label": "André notou você",
+      "immediate": "André registra sua resposta honesta.",
+      "later": "Ele te observa de perto no Capítulo IV.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "andre_curious": {
+      "chapter": "chapter-03",
+      "categories": ["relational", "later", "final"],
+      "label": "André curioso",
+      "immediate": "André quer entender sua motivação.",
+      "later": "Ele investiga o que você esconde.",
+      "finalImpact": "Pode pesar nos finais B e D."
+    },
+    "andre_dismissed": {
+      "chapter": "chapter-03",
+      "categories": ["relational", "later", "final"],
+      "label": "Silêncio para André",
+      "immediate": "Você não responde à pergunta de André.",
+      "later": "Ele espera o momento certo para perguntar de novo.",
+      "finalImpact": "Pode pesar nos finais C e E."
+    },
+    "team_first": {
+      "chapter": "chapter-03",
+      "categories": ["relational", "later", "final"],
+      "label": "Time em primeiro lugar",
+      "immediate": "Você tenta segurar o conflito entre Lucas e Gabriel.",
+      "later": "O time lembra quando a pressão aumenta.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "lucas_bond": {
+      "chapter": "chapter-03",
+      "categories": ["relational", "later", "final"],
+      "label": "Lado de Lucas",
+      "immediate": "Você concorda com Lucas diante de Gabriel.",
+      "later": "Lucas te procura no Capítulo IV.",
+      "finalImpact": "Pode pesar no final D."
+    },
+    "self_first": {
+      "chapter": "chapter-03",
+      "categories": ["relational", "narrative", "final"],
+      "label": "Não se envolver",
+      "immediate": "Você deixa Lucas e Gabriel resolverem o conflito sozinhos.",
+      "later": "A ausência de posição também é lembrada.",
+      "finalImpact": "Pode pesar negativamente nos finais A, B e D."
+    },
+    "gabriel_bond": {
+      "chapter": "chapter-03",
+      "categories": ["relational", "later", "final"],
+      "label": "Lado de Gabriel",
+      "immediate": "Você fica ao lado de Gabriel.",
+      "later": "Gabriel abre espaço para você no Capítulo IV.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "pass_gabriel": {
+      "chapter": "chapter-03",
+      "categories": ["performance", "relational", "final"],
+      "label": "Passe para Gabriel",
+      "immediate": "Você dá a bola a Gabriel no momento decisivo.",
+      "later": "Ele tenta retribuir no Capítulo V.",
+      "finalImpact": "Pode pesar no final A."
+    },
+    "pass_lucas": {
+      "chapter": "chapter-03",
+      "categories": ["performance", "relational", "final"],
+      "label": "Passe para Lucas",
+      "immediate": "Você escolhe o passe que abre o gol.",
+      "later": "Lucas reconhece sua leitura de jogo.",
+      "finalImpact": "Pode pesar nos finais A e D."
+    },
+    "shot_self": {
+      "chapter": "chapter-03",
+      "categories": ["performance", "later", "final"],
+      "label": "Chute próprio",
+      "immediate": "Você decide chutar em vez de passar.",
+      "later": "A decisão volta na última bola do Capítulo V.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "home_duty": {
+      "chapter": "chapter-04",
+      "categories": ["family", "later", "final"],
+      "label": "Dever de casa",
+      "immediate": "Você volta para casa em vez de treinar.",
+      "later": "A família entra na véspera da avaliação final.",
+      "finalImpact": "Pode pesar no final E."
+    },
+    "training_extra": {
+      "chapter": "chapter-04",
+      "categories": ["performance", "later", "final"],
+      "label": "Treino acima de casa",
+      "immediate": "Você fica treinando enquanto a família espera.",
+      "later": "O cansaço e a culpa cobram no Capítulo V.",
+      "finalImpact": "Pode pesar no final C."
+    },
+    "rest_choice": {
+      "chapter": "chapter-04",
+      "categories": ["family", "later", "final"],
+      "label": "Descanso consciente",
+      "immediate": "Você escolhe dormir e conversar no dia seguinte.",
+      "later": "Você chega mais inteiro à avaliação final.",
+      "finalImpact": "Pode pesar nos finais B e E."
+    },
+    "lucas_alliance": {
+      "chapter": "chapter-04",
+      "categories": ["relational", "later", "final"],
+      "label": "Aliança com Lucas",
+      "immediate": "Você treina com Lucas à noite.",
+      "later": "Ele baixa a guarda e oferece uma leitura no Capítulo V.",
+      "finalImpact": "Pode pesar no final D."
+    },
+    "self_path": {
+      "chapter": "chapter-04",
+      "categories": ["narrative", "later", "final"],
+      "label": "Caminho solo",
+      "immediate": "Você treina sozinho no campo auxiliar.",
+      "later": "A solidão vira método.",
+      "finalImpact": "Pode pesar nos finais C e E."
+    },
+    "pressure_open": {
+      "chapter": "chapter-04",
+      "categories": ["relational", "later", "final"],
+      "label": "Pressão trazida à luz",
+      "immediate": "Você leva o boato a Rafael.",
+      "later": "Rafael responde com uma verdade sobre a lista.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "pressure_hide": {
+      "chapter": "chapter-04",
+      "categories": ["narrative", "later", "final"],
+      "label": "Boato ignorado",
+      "immediate": "Você deixa o boato morrer no vestiário.",
+      "later": "Ele pode voltar quando a pressão aumentar.",
+      "finalImpact": "Pode pesar nos finais B e E."
+    },
+    "confront_rumor": {
+      "chapter": "chapter-04",
+      "categories": ["relational", "later", "final"],
+      "label": "Boato confrontado",
+      "immediate": "Você confronta quem espalhou a história.",
+      "later": "O vestiário se divide entre respeito e medo.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "gabriel_distance": {
+      "chapter": "chapter-04",
+      "categories": ["relational", "later", "final"],
+      "label": "Distância de Gabriel",
+      "immediate": "Gabriel se afasta depois da conversa.",
+      "later": "A confiança esfria no Capítulo V.",
+      "finalImpact": "Pode pesar no final E."
+    },
+    "gabriel_trust": {
+      "chapter": "chapter-04",
+      "categories": ["relational", "later", "final"],
+      "label": "Confiança de Gabriel",
+      "immediate": "Gabriel confia um segredo a você.",
+      "later": "Ele te defende no Capítulo VI.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "rafael_trust": {
+      "chapter": "chapter-04",
+      "categories": ["relational", "later", "final"],
+      "label": "Confiança de Rafael",
+      "immediate": "Rafael soube da sua família e não recuou.",
+      "later": "Ele te trata como pessoa, não só como candidato.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "rafael_distance": {
+      "chapter": "chapter-04",
+      "categories": ["relational", "later", "final"],
+      "label": "Distância de Rafael",
+      "immediate": "Rafael aceita seu silêncio, mas se afasta.",
+      "later": "A relação fica mais profissional.",
+      "finalImpact": "Pode pesar no final C."
+    },
+    "rafael_deflect": {
+      "chapter": "chapter-04",
+      "categories": ["relational", "later", "final"],
+      "label": "Resposta ensaiada",
+      "immediate": "Você desvia da conversa com Rafael.",
+      "later": "Ele não insiste, mas também não esquece.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "mariana_honest": {
+      "chapter": "chapter-04",
+      "categories": ["family", "later", "final"],
+      "label": "Verdade para Mariana",
+      "immediate": "Você promete contar tudo e cumpre.",
+      "later": "A conversa em casa muda o peso da véspera.",
+      "finalImpact": "Pode pesar nos finais A e E."
+    },
+    "mariana_promise": {
+      "chapter": "chapter-04",
+      "categories": ["family", "later", "final"],
+      "label": "Promessa de futuro",
+      "immediate": "Você pede tempo e promete resolver depois.",
+      "later": "A promessa pesa mais do que você esperava.",
+      "finalImpact": "Pode pesar no final C."
+    },
+    "mariana_distance": {
+      "chapter": "chapter-04",
+      "categories": ["family", "later", "final"],
+      "label": "Afastamento de Mariana",
+      "immediate": "Você diz que não pediu para ser vigiado.",
+      "later": "Mariana não insiste mais.",
+      "finalImpact": "Pode pesar nos finais C e E."
+    },
+    "final_support_gabriel": {
+      "chapter": "chapter-05",
+      "categories": ["relational", "later", "final"],
+      "label": "Apoio antes do jogo",
+      "immediate": "Você ajuda Gabriel a se preparar.",
+      "later": "Ele entra em campo mais confiante.",
+      "finalImpact": "Pode pesar no final A."
+    },
+    "final_focus": {
+      "chapter": "chapter-05",
+      "categories": ["narrative", "later", "final"],
+      "label": "Foco próprio",
+      "immediate": "Você escolhe entrar no seu ritmo.",
+      "later": "Você joga a avaliação sem carregar o medo dos outros.",
+      "finalImpact": "Pode pesar no final C."
+    },
+    "final_listen_lucas": {
+      "chapter": "chapter-05",
+      "categories": ["relational", "later", "final"],
+      "label": "Leitura de Lucas aceita",
+      "immediate": "Você ouve a instrução de Lucas e cria uma chance.",
+      "later": "A rivalidade ganha um canal de parceria tática.",
+      "finalImpact": "Pode pesar nos finais A e D."
+    },
+    "final_ignore_lucas": {
+      "chapter": "chapter-05",
+      "categories": ["relational", "later", "final"],
+      "label": "Leitura de Lucas ignorada",
+      "immediate": "Você tenta resolver do seu jeito e perde a bola.",
+      "later": "A tensão entre vocês cresce.",
+      "finalImpact": "Pode pesar no final D."
+    },
+    "final_safe": {
+      "chapter": "chapter-05",
+      "categories": ["performance", "later", "final"],
+      "label": "Avaliação segura",
+      "immediate": "Você mantém a posse e evita riscos.",
+      "later": "André vê consistência, mas não vê faísca.",
+      "finalImpact": "Pode pesar no final B."
+    },
+    "final_risk": {
+      "chapter": "chapter-05",
+      "categories": ["performance", "later", "final"],
+      "label": "Avaliação de risco",
+      "immediate": "Você tenta jogadas difíceis e cria perigo.",
+      "later": "Rafael vê coragem e pressa na mesma jogada.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "final_team": {
+      "chapter": "chapter-05",
+      "categories": ["performance", "relational", "final"],
+      "label": "Avaliação coletiva",
+      "immediate": "Você organiza o time e cobre os companheiros.",
+      "later": "O time responde e Rafael registra.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "final_individual": {
+      "chapter": "chapter-05",
+      "categories": ["performance", "later", "final"],
+      "label": "Avaliação individual",
+      "immediate": "Você pede a bola e tenta decidir sozinho.",
+      "later": "O time se afasta e André anota.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "final_shot": {
+      "chapter": "chapter-05",
+      "categories": ["performance", "later", "final"],
+      "label": "Última bola chutada",
+      "immediate": "Você chuta e o goleiro espalma.",
+      "later": "A decisão fica no ar até a lista.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "final_pass_lucas": {
+      "chapter": "chapter-05",
+      "categories": ["performance", "relational", "final"],
+      "label": "Última bola para Lucas",
+      "immediate": "Você confia o último lance a Lucas.",
+      "later": "Ele reconhece a confiança.",
+      "finalImpact": "Pode pesar nos finais A e D."
+    },
+    "final_pass_gabriel": {
+      "chapter": "chapter-05",
+      "categories": ["performance", "relational", "final"],
+      "label": "Última bola para Gabriel",
+      "immediate": "Você dá a Gabriel a chance de decidir.",
+      "later": "Ele não foge do chute.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "final_friend_gabriel": {
+      "chapter": "chapter-06",
+      "categories": ["relational", "later", "final"],
+      "label": "Amizade com Gabriel",
+      "immediate": "Você espera a lista ao lado de Gabriel.",
+      "later": "A amizade se firma antes da resposta.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "final_rival_lucas": {
+      "chapter": "chapter-06",
+      "categories": ["relational", "later", "final"],
+      "label": "Rivalidade com Lucas",
+      "immediate": "Você espera a lista ao lado de Lucas.",
+      "later": "A rivalidade vira respeito.",
+      "finalImpact": "Pode pesar no final D."
+    },
+    "final_solitude": {
+      "chapter": "chapter-06",
+      "categories": ["narrative", "later", "final"],
+      "label": "Espera solitária",
+      "immediate": "Você espera a lista sozinho.",
+      "later": "A solidão pesa na resposta de Rafael.",
+      "finalImpact": "Pode pesar nos finais C e E."
+    },
+    "final_humility": {
+      "chapter": "chapter-06",
+      "categories": ["relational", "later", "final"],
+      "label": "Humildade final",
+      "immediate": "Você responde a Rafael sem exigir nada.",
+      "later": "Rafael ouve o que você não pediu.",
+      "finalImpact": "Pode pesar nos finais A e B."
+    },
+    "final_pride": {
+      "chapter": "chapter-06",
+      "categories": ["relational", "later", "final"],
+      "label": "Orgulho final",
+      "immediate": "Você afirma que é o melhor.",
+      "later": "Rafael não se impressiona; anota.",
+      "finalImpact": "Pode pesar nos finais C e D."
+    },
+    "final_silence": {
+      "chapter": "chapter-06",
+      "categories": ["narrative", "later", "final"],
+      "label": "Silêncio final",
+      "immediate": "Você deixa o trabalho falar por você.",
+      "later": "Rafael interpreta o silêncio.",
+      "finalImpact": "Pode pesar nos finais B e E."
+    }
+  },
+  "futurePayoffs": [
+    {
+      "chapter": "chapter-04",
+      "flags": ["family_balance", "home_duty", "rest_choice"],
+      "description": "A situação de Mariana sai do telefone e entra na véspera da avaliação final."
+    },
+    {
+      "chapter": "chapter-04",
+      "flags": ["mariana_honesty", "mariana_honest_fear", "mariana_honest", "mariana_promise", "mariana_distance"],
+      "description": "A relação com Mariana define se a verdade chega antes ou depois da lista."
+    },
+    {
+      "chapter": "chapter-04",
+      "flags": ["rafael_trust", "rafael_distance", "rafael_deflect"],
+      "description": "Rafael decide se trata você como pessoa ou apenas como candidato."
+    },
+    {
+      "chapter": "chapter-05",
+      "flags": ["lucas_alliance", "lucas_bond", "lucas_respect", "final_listen_lucas", "final_ignore_lucas"],
+      "description": "A rivalidade com Lucas se transforma em parceria tática ou em atrito final."
+    },
+    {
+      "chapter": "chapter-05",
+      "flags": ["gabriel_bond", "gabriel_trust", "gabriel_supported", "final_support_gabriel", "final_pass_gabriel"],
+      "description": "Gabriel retribui o apoio ou se afasta quando a pressão aumenta."
+    },
+    {
+      "chapter": "chapter-06",
+      "flags": ["andre_noticed", "andre_curious", "andre_dismissed", "pressure_open", "confront_rumor"],
+      "description": "André usa o que viu para decidir se vale abrir outra porta além da lista do Atlântico."
+    },
+    {
+      "chapter": "chapter-06",
+      "flags": ["final_friend_gabriel", "final_rival_lucas", "final_solitude", "final_humility", "final_pride", "final_silence"],
+      "description": "A última conversa com Rafael muda a leitura do nome na lista."
+    },
+    {
+      "chapter": "endings",
+      "flags": ["rafael_trust", "rafael_observed", "goal_focus", "andre_curious", "family_balance", "home_duty"],
+      "description": "Os pesos dos finais usam essas flags para resolver A, B, C, D ou E sem exibir números."
+    }
+  ]
+}

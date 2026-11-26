@@ -1,0 +1,1169 @@
+{
+  "id": "chapter-04",
+  "number": 4,
+  "title": "O peso de continuar",
+  "subtitle": "O sonho não pesa igual para todo mundo.",
+  "epigraph": "Tem gente que corre para chegar. Tem gente que corre para não voltar.",
+  "start": "c04-01",
+  "ending": {
+    "eyebrow": "Fim do Capítulo IV",
+    "title": "A véspera não é uma pausa. É uma pergunta.",
+    "text": "Você escolheu entre casa, campo e descanso. Rafael, Gabriel e Mariana viram partes de você que o teste não mede. Amanhã, a última avaliação vai cobrar o resto.",
+    "nextTease": "No Capítulo V — A última avaliação, o que você aprendeu precisa caber em noventa minutos. E nem toda escolha tem uma segunda chance.",
+    "next": "chapter-05",
+    "echoes": [
+      {
+        "text": "Você voltou para casa. O campo esperou. Mariana não esperou sozinha.",
+        "when": {
+          "flags": [
+            "home_duty"
+          ]
+        }
+      },
+      {
+        "text": "Você ficou treinando. A distância de casa pesou em cada repetição.",
+        "when": {
+          "flags": [
+            "training_extra"
+          ]
+        }
+      },
+      {
+        "text": "Você escolheu descansar. Não foi desistência. Foi tentar caber inteiro.",
+        "when": {
+          "flags": [
+            "rest_choice"
+          ]
+        }
+      },
+      {
+        "text": "Você treinou com Lucas. Ele mostrou uma rachadura que ninguém mais vê.",
+        "when": {
+          "flags": [
+            "lucas_alliance"
+          ]
+        }
+      },
+      {
+        "text": "Você treinou sozinho. A noite não respondeu, mas você não parou.",
+        "when": {
+          "flags": [
+            "self_path"
+          ]
+        }
+      },
+      {
+        "text": "Gabriel abriu a porta. Você não sabe ainda se ele vai deixar você entrar.",
+        "when": {
+          "flags": [
+            "gabriel_bond"
+          ]
+        }
+      },
+      {
+        "text": "Você levou o boato para Rafael. A verdade dele não foi a que você esperava.",
+        "when": {
+          "flags": [
+            "pressure_open"
+          ]
+        }
+      },
+      {
+        "text": "Você deixou o boato morrer. Ele pode voltar quando você menos quiser.",
+        "when": {
+          "flags": [
+            "pressure_hide"
+          ]
+        }
+      },
+      {
+        "text": "Você confrontou quem espalhou. Alguém vai lembrar do seu tom.",
+        "when": {
+          "flags": [
+            "confront_rumor"
+          ]
+        }
+      },
+      {
+        "text": "Gabriel sabe que você não o tratou como um caso perdido.",
+        "when": {
+          "flags": [
+            "gabriel_supported"
+          ]
+        }
+      },
+      {
+        "text": "Gabriel se afastou. A confiança dele não é uma porta que se abre duas vezes do mesmo jeito.",
+        "when": {
+          "flags": [
+            "gabriel_distance"
+          ]
+        }
+      },
+      {
+        "text": "Gabriel confiou em você. Isso é mais pesado do que parece.",
+        "when": {
+          "flags": [
+            "gabriel_trust"
+          ]
+        }
+      },
+      {
+        "text": "Rafael sabe o que você carrega. E não vai fingir que não sabe.",
+        "when": {
+          "flags": [
+            "rafael_trust"
+          ]
+        }
+      },
+      {
+        "text": "Rafael aceitou o seu silêncio. Não sabe até quando.",
+        "when": {
+          "flags": [
+            "rafael_distance"
+          ]
+        }
+      },
+      {
+        "text": "Você desviou. Rafael não insistiu. Ainda.",
+        "when": {
+          "flags": [
+            "rafael_deflect"
+          ]
+        }
+      },
+      {
+        "text": "Você prometeu a Mariana que contaria. Prometer também é escolher.",
+        "when": {
+          "flags": [
+            "mariana_honest"
+          ]
+        }
+      },
+      {
+        "text": "Você pediu tempo a Mariana. Ela deu. Mas o tempo está acabando.",
+        "when": {
+          "flags": [
+            "mariana_promise"
+          ]
+        }
+      },
+      {
+        "text": "Você afastou Mariana. Ela não vai insistir, e isso é uma perda.",
+        "when": {
+          "flags": [
+            "mariana_distance"
+          ]
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "c04-01",
+      "title": "A ligação",
+      "location": "Rua do Clube Atlântico",
+      "time": "18h42",
+      "background": {
+        "kind": "street",
+        "variant": "evening",
+        "seed": 401,
+        "accent": "#d2a36a"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "O treino acaba e o sol já caiu. O telefone vibra no bolso antes de você chegar ao ponto de ônibus."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você está sentado? Não, melhor. Não precisa sentar. Só me escuta.",
+          "speaker": "mariana"
+        },
+        {
+          "type": "dialogue",
+          "text": "A fábrica cortou o meu turno. Estou fazendo entrega de bicicleta à noite. Não queria que você soubesse.",
+          "speaker": "mariana"
+        },
+        {
+          "type": "narration",
+          "text": "Um ônibus passa. Você não vê a cor. Só o número, que também não importa."
+        },
+        {
+          "type": "dialogue",
+          "text": "Não quero que você desista por causa disso. Mas você precisa saber antes de decidir o que fazer com o amanhã.",
+          "speaker": "mariana"
+        },
+        {
+          "type": "thought",
+          "text": "A seleção não é mais só uma chance. Agora ela tem um preço que Mariana está pagando sem dizer.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c04-02"
+    },
+    {
+      "id": "c04-02",
+      "title": "A resposta",
+      "location": "Rua do Clube Atlântico",
+      "time": "18h44",
+      "background": {
+        "kind": "street",
+        "variant": "evening",
+        "seed": 402,
+        "accent": "#d2a36a"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Mariana fica em silêncio. Não é um silêncio de cobrança. É um silêncio de quem já sabe que qualquer resposta vai custar alguma coisa."
+        },
+        {
+          "type": "dialogue",
+          "text": "O que você vai fazer?",
+          "speaker": "mariana"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c04-home",
+          "text": "Voltar para casa hoje. O treino extra pode esperar; ela não.",
+          "next": "c04-03",
+          "effects": [
+            "home_duty"
+          ]
+        },
+        {
+          "id": "c04-train",
+          "text": "Ficar. Se eu passar, a situação muda para todo mundo.",
+          "next": "c04-03",
+          "effects": [
+            "training_extra"
+          ]
+        },
+        {
+          "id": "c04-rest",
+          "text": "Não decidir agora. Dormir, conversar com ela amanhã, treinar no que sobrar.",
+          "next": "c04-03",
+          "effects": [
+            "rest_choice"
+          ]
+        }
+      ],
+      "summary": "A notícia de casa transforma a seleção em uma escolha com preço."
+    },
+    {
+      "id": "c04-03",
+      "title": "A escolha",
+      "location": "Casa",
+      "time": "20h11",
+      "background": {
+        "kind": "home",
+        "variant": "night",
+        "seed": 403,
+        "accent": "#c38f5b"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Você chega em casa e encontra Mariana na mesa, com os recibos espalhados. Ela tenta juntar tudo antes que você veja.",
+          "when": {
+            "flags": [
+              "home_duty"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Você não precisa carregar isso. Eu dou um jeito.",
+          "speaker": "mariana"
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu sei. Mas eu quero.",
+          "speaker": "player",
+          "when": {
+            "flags": [
+              "home_duty"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Você fica. Ajuda a organizar as contas, faz um café, ouve Mariana falar do corte de horas sem drama. Ela não pede que você desista. Isso torna tudo mais difícil.",
+          "when": {
+            "flags": [
+              "home_duty"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Você fica no clube. O campo auxiliar está vazio, iluminado por dois refletores. Cada chute ecoa como se estivesse chamando alguém.",
+          "when": {
+            "flags": [
+              "training_extra"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Não se preocupa comigo. Preocupa com o que você quer.",
+          "speaker": "mariana"
+        },
+        {
+          "type": "narration",
+          "text": "Mariana diz isso ao telefone. Você responde que está tudo bem. Nenhum dos dois acredita.",
+          "when": {
+            "flags": [
+              "training_extra"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Você vai para casa, mas não tenta resolver nada naquela noite. Dorme cedo. Mariana deixa um bilhete na mesa: “Amanhã a gente conversa. Sem pressa.”",
+          "when": {
+            "flags": [
+              "rest_choice"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "De manhã, você acorda antes do alarme. A conversa com Mariana é curta, honesta e não termina com uma solução. Termina com um abraço.",
+          "when": {
+            "flags": [
+              "rest_choice"
+            ]
+          }
+        }
+      ],
+      "next": "c04-04"
+    },
+    {
+      "id": "c04-04",
+      "title": "Lucas na porta",
+      "location": "Clube Atlântico — portão lateral",
+      "time": "21h06",
+      "background": {
+        "kind": "gate",
+        "variant": "night",
+        "seed": 404,
+        "accent": "#7f9fbc"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Quando você volta ao clube para buscar a mochila, Lucas está no portão lateral, com duas bolas na mão."
+        },
+        {
+          "type": "dialogue",
+          "text": "Ouvi dizer que você quase foi embora. Ainda bem que não.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "dialogue",
+          "text": "Tem um campo de society aqui perto. Dá para treinar até meia-noite sem ninguém encher. Rafael não fica sabendo. André muito menos.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "narration",
+          "text": "Lucas não está sendo gentil. Está sendo prático. Ainda assim, é a primeira vez que ele te convida para alguma coisa."
+        },
+        {
+          "type": "thought",
+          "text": "Você pode ir com ele. Pode treinar sozinho. Pode chamar Gabriel. Nenhuma dessas noites vai ser neutra.",
+          "speaker": "player"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c04-lucas",
+          "text": "Ir com Lucas. Se ele quer testar você, que teste.",
+          "next": "c04-05a",
+          "effects": [
+            "lucas_alliance"
+          ]
+        },
+        {
+          "id": "c04-alone",
+          "text": "Treinar sozinho no campo auxiliar. Você não precisa de plateia.",
+          "next": "c04-05b",
+          "effects": [
+            "self_path"
+          ]
+        },
+        {
+          "id": "c04-gabriel",
+          "text": "Chamar Gabriel. Se a noite é para treinar, ele também precisa.",
+          "next": "c04-05c",
+          "effects": [
+            "gabriel_bond"
+          ]
+        }
+      ],
+      "summary": "Lucas oferece uma noite de treino que parece teste, aliança ou as duas coisas."
+    },
+    {
+      "id": "c04-05a",
+      "title": "O treino com Lucas",
+      "location": "Campo de society",
+      "time": "21h44",
+      "background": {
+        "kind": "field",
+        "variant": "night",
+        "seed": 405,
+        "accent": "#7f9fbc"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "O campo de society é menor, mais rápido, sem espaço para pensar demais. Lucas não explica o exercício. Só começa."
+        },
+        {
+          "type": "narration",
+          "text": "Ele te enfrenta um contra um por vinte minutos. Não fala. Cada drible é uma pergunta. Cada recuperação sua é uma resposta."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você não é tão ruim quanto eu pensava.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "dialogue",
+          "text": "Você não é tão insuportável quanto eu pensava.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Lucas ri. É a primeira vez. A risada é curta e some rápido, como se ele tivesse se lembrado de alguma coisa."
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu preciso que alguém aqui seja melhor que eu. Senão eu não melhoro. E se eu não melhorar, tudo isso foi só um jeito mais caro de perder tempo.",
+          "speaker": "lucas"
+        },
+        {
+          "type": "thought",
+          "text": "Ele não estava te testando. Estava procurando alguém que não o deixasse sozinho no topo.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c04-06"
+    },
+    {
+      "id": "c04-05b",
+      "title": "Sozinho no campo",
+      "location": "Clube Atlântico — campo auxiliar",
+      "time": "21h44",
+      "background": {
+        "kind": "field",
+        "variant": "night",
+        "seed": 406,
+        "accent": "#7f9fbc"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Você pega a bola e vai para o campo auxiliar. Dois refletores, uma rede torta, o barulho distante da avenida."
+        },
+        {
+          "type": "narration",
+          "text": "Você repete o movimento que errou de manhã. Depois repete de novo. Depois de novo. Não tem treinador para dizer “melhor”. Só você e o som da bola no pé."
+        },
+        {
+          "type": "thought",
+          "text": "Sozinho, você não pode culpar ninguém. Também não pode se esconder atrás de ninguém.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Às onze e meia, o zelador aparece e pede para você ir embora. Você obedece. No caminho, percebe que não pensou em casa por quase uma hora."
+        },
+        {
+          "type": "thought",
+          "text": "Foi a primeira hora de paz do dia. Isso também diz alguma coisa.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c04-06"
+    },
+    {
+      "id": "c04-05c",
+      "title": "Gabriel no portão",
+      "location": "Clube Atlântico — portão lateral",
+      "time": "21h44",
+      "background": {
+        "kind": "gate",
+        "variant": "night",
+        "seed": 407,
+        "accent": "#7f9fbc"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Gabriel chega ao portão com a chuteira na mão e uma expressão de quem foi chamado para uma emboscada."
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu não sou bom o suficiente para treinar com você.",
+          "speaker": "gabriel"
+        },
+        {
+          "type": "dialogue",
+          "text": "Então treina comigo até não ser mais verdade.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Ele demora para entrar. No campo, erra os primeiros cinco passes. Você não corrige. Só devolve a bola."
+        },
+        {
+          "type": "dialogue",
+          "text": "Meu pai acha que futebol é perda de tempo. Minha mãe me inscreveu escondido. Se eu passar, ele vai ter que engolir isso. Se eu não passar, eu não sei o que faço.",
+          "speaker": "gabriel"
+        },
+        {
+          "type": "narration",
+          "text": "Ele fala olhando para a bola. Você não sabe se é para não chorar ou para não ver a sua reação."
+        },
+        {
+          "type": "thought",
+          "text": "Você achou que ele era o mais frágil. Talvez ele seja só o mais honesto sobre o medo.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c04-06"
+    },
+    {
+      "id": "c04-06",
+      "title": "O boato",
+      "location": "Clube Atlântico — vestiário",
+      "time": "07h56",
+      "background": {
+        "kind": "locker",
+        "variant": "morning",
+        "seed": 408,
+        "accent": "#8fb6c9"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Na manhã seguinte, o vestiário tem uma temperatura diferente. As vozes param quando você entra, e recomeçam quando você passa."
+        },
+        {
+          "type": "narration",
+          "text": "Um dos candidatos comenta, alto o suficiente para ser ouvido, que a lista já está fechada. Que dois nomes já estavam definidos antes do primeiro treino."
+        },
+        {
+          "type": "narration",
+          "text": "Outro completa: “O Gabriel só está aqui porque o André é padrinho dele. Todo mundo sabe.”"
+        },
+        {
+          "type": "narration",
+          "text": "Gabriel está a três passos. Ele não se vira. A mão dele aperta a alça da mochila até o branco aparecer."
+        },
+        {
+          "type": "thought",
+          "text": "Você pode falar. Pode deixar morrer. Pode confrontar quem começou. O vestiário vai lembrar do que você escolher.",
+          "speaker": "player"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c04-open",
+          "text": "Falar com Rafael. Se a lista está fechada, todos merecem saber.",
+          "next": "c04-07",
+          "effects": [
+            "pressure_open"
+          ]
+        },
+        {
+          "id": "c04-hide",
+          "text": "Não alimentar o boato. Silêncio também é uma escolha.",
+          "next": "c04-07",
+          "effects": [
+            "pressure_hide"
+          ]
+        },
+        {
+          "id": "c04-confront",
+          "text": "Confrontar quem espalhou. “Se vai falar, fala com nome.”",
+          "next": "c04-07",
+          "effects": [
+            "confront_rumor"
+          ]
+        }
+      ],
+      "summary": "Um boato sobre a lista e sobre Gabriel racha o vestiário."
+    },
+    {
+      "id": "c04-07",
+      "title": "A lista",
+      "location": "Clube Atlântico — corredor",
+      "time": "08h14",
+      "background": {
+        "kind": "locker",
+        "variant": "morning",
+        "seed": 409,
+        "accent": "#8fb6c9"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Rafael não reage ao boato. Ele apenas afixa uma nova lista no corredor. Oito nomes. Quatorze candidatos. Seis sumiram."
+        },
+        {
+          "type": "narration",
+          "text": "Seu nome está lá. O de Lucas também. O de Gabriel também."
+        },
+        {
+          "type": "narration",
+          "text": "Um dos cortados fica parado na frente da lista por tempo demais. Depois pega a mochila e sai sem falar com ninguém."
+        },
+        {
+          "type": "dialogue",
+          "text": "A lista de amanhã não é a final. É a última chance de mudar a minha opinião.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "dialogue",
+          "text": "Quem ficou não ganhou nada. Quem saiu não perdeu tudo. Mas daqui para frente, eu quero ver escolha. Não quero ver sorte.",
+          "speaker": "rafael"
+        }
+      ],
+      "next": "c04-08"
+    },
+    {
+      "id": "c04-08",
+      "title": "Gabriel",
+      "location": "Clube Atlântico — arquibancada",
+      "time": "08h38",
+      "background": {
+        "kind": "field",
+        "variant": "break",
+        "seed": 410,
+        "accent": "#8b8f9a"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Gabriel te encontra atrás da arquibancada. Ele não pergunta se você ouviu. Só pergunta o que você acha."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você acha que eu estou aqui por causa do meu pai? Ou porque alguém lá em cima quis me dar uma chance?",
+          "speaker": "gabriel"
+        },
+        {
+          "type": "narration",
+          "text": "Ele não fala do padrinho. Não precisa. A pergunta já carrega o boato inteiro."
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu não sei o que te trouxe até aqui. Só sei o que eu vi.",
+          "speaker": "player"
+        },
+        {
+          "type": "dialogue",
+          "text": "E o que você viu?",
+          "speaker": "gabriel"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c04-gabriel-support",
+          "text": "“Eu vi alguém que treinou. O resto é ruído.”",
+          "next": "c04-09a",
+          "effects": [
+            "gabriel_supported"
+          ]
+        },
+        {
+          "id": "c04-gabriel-distance",
+          "text": "“Não sei. Só você pode responder isso.”",
+          "next": "c04-09b",
+          "effects": [
+            "gabriel_distance"
+          ]
+        },
+        {
+          "id": "c04-gabriel-trust",
+          "text": "“Eu vi você tentar quando ninguém estava olhando. Isso conta.”",
+          "next": "c04-09c",
+          "effects": [
+            "gabriel_trust"
+          ]
+        }
+      ],
+      "summary": "Gabriel precisa saber se você o vê como jogador ou como boato."
+    },
+    {
+      "id": "c04-09a",
+      "title": "A verdade de Gabriel",
+      "location": "Clube Atlântico — arquibancada",
+      "time": "08h40",
+      "background": {
+        "kind": "field",
+        "variant": "break",
+        "seed": 411,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Gabriel solta o ar como se tivesse segurado desde o vestiário."
+        },
+        {
+          "type": "dialogue",
+          "text": "Meu pai não pagou nada. Ele nem queria que eu viesse. Minha mãe me inscreveu escondido e mentiu que era um projeto da escola.",
+          "speaker": "gabriel"
+        },
+        {
+          "type": "dialogue",
+          "text": "Então, quando alguém diz que eu estou aqui por causa de padrinho, eu não sei se é mentira ou se é a verdade que eu ainda não descobri.",
+          "speaker": "gabriel"
+        },
+        {
+          "type": "dialogue",
+          "text": "Você treinou. Eu vi. Se alguém te deu uma chance, você ainda teve que correr atrás dela todos os dias.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Gabriel assente devagar. Não parece aliviado. Parece um pouco menos sozinho."
+        }
+      ],
+      "next": "c04-10"
+    },
+    {
+      "id": "c04-09b",
+      "title": "A distância",
+      "location": "Clube Atlântico — arquibancada",
+      "time": "08h40",
+      "background": {
+        "kind": "field",
+        "variant": "break",
+        "seed": 412,
+        "accent": "#8b8f9a"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Gabriel espera. Você não completa a frase. O silêncio entre vocês fica pesado rápido."
+        },
+        {
+          "type": "dialogue",
+          "text": "Tudo bem. Eu também não sei.",
+          "speaker": "gabriel"
+        },
+        {
+          "type": "narration",
+          "text": "Ele se afasta. Não com raiva. Com a mesma discrição de quem já aprendeu a não ocupar espaço."
+        },
+        {
+          "type": "thought",
+          "text": "Você não mentiu. Mas também não deu a ele nada para segurar.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c04-10"
+    },
+    {
+      "id": "c04-09c",
+      "title": "A confiança",
+      "location": "Clube Atlântico — arquibancada",
+      "time": "08h40",
+      "background": {
+        "kind": "field",
+        "variant": "break",
+        "seed": 413,
+        "accent": "#9fbfae"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Gabriel olha para você por um instante, como se estivesse decidindo se pode confiar em alguém que não é obrigado a gostar dele."
+        },
+        {
+          "type": "dialogue",
+          "text": "Meu pai acha que futebol é perda de tempo. Minha mãe me inscreveu escondido. Se você contar isso para alguém, eu nego.",
+          "speaker": "gabriel"
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu não vou contar.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Ele assente uma vez. Não é um acordo formal. É uma porta que ele deixou entreaberta."
+        },
+        {
+          "type": "thought",
+          "text": "Agora você carrega uma coisa que não é sua. E não pode devolver.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c04-10"
+    },
+    {
+      "id": "c04-10",
+      "title": "Rafael e o peso",
+      "location": "Clube Atlântico — sala técnica",
+      "time": "10h18",
+      "background": {
+        "kind": "locker",
+        "variant": "afternoon",
+        "seed": 414,
+        "accent": "#8fb6c9"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Rafael te chama antes do treino da tarde. A sala é pequena: uma mesa, um quadro tático e uma janela que dá para o campo."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você ontem não estava aqui. Não no corpo todo, pelo menos.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "narration",
+          "text": "Ele não pergunta diretamente. Deixa a frase aberta como uma porta que você pode atravessar ou não."
+        },
+        {
+          "type": "dialogue",
+          "text": "Se tiver algo em casa, eu preciso saber. Não para te julgar. Para entender o que eu estou vendo em campo.",
+          "speaker": "rafael"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c04-rafael-trust",
+          "text": "Contar a verdade sobre Mariana e o turno cortado.",
+          "next": "c04-11a",
+          "effects": [
+            "rafael_trust"
+          ]
+        },
+        {
+          "id": "c04-rafael-distance",
+          "text": "Dizer que não é problema dele.",
+          "next": "c04-11b",
+          "effects": [
+            "rafael_distance"
+          ]
+        },
+        {
+          "id": "c04-rafael-deflect",
+          "text": "Dizer que está tudo bem. Só precisa treinar mais.",
+          "next": "c04-11c",
+          "effects": [
+            "rafael_deflect"
+          ]
+        }
+      ],
+      "summary": "Rafael oferece uma conversa que pode ser confiança ou intromissão."
+    },
+    {
+      "id": "c04-11a",
+      "title": "A conversa honesta",
+      "location": "Clube Atlântico — sala técnica",
+      "time": "10h21",
+      "background": {
+        "kind": "locker",
+        "variant": "afternoon",
+        "seed": 415,
+        "accent": "#8fb6c9"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Você conta. A fábrica, o turno cortado, as entregas de bicicleta. A voz falha uma vez, no meio de uma frase que você já tinha ensaiado."
+        },
+        {
+          "type": "narration",
+          "text": "Rafael ouve sem interromper. Quando você termina, ele não oferece uma solução."
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu tinha dezessete anos quando quase parei. Minha família tinha uma loja de material de construção. Meu pai queria que eu tomasse conta dela.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "dialogue",
+          "text": "Um treinador me disse uma coisa que eu levei vinte anos para entender: “Você pode voltar para a loja. A loja não vai te devolver esses anos.”",
+          "speaker": "rafael"
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu não estou te pedindo para escolher o futebol. Estou te pedindo para escolher com os olhos abertos.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "thought",
+          "text": "Não foi um conselho. Foi uma permissão para olhar para tudo o que você está tentando manter.",
+          "speaker": "player"
+        }
+      ],
+      "next": "c04-12"
+    },
+    {
+      "id": "c04-11b",
+      "title": "O silêncio",
+      "location": "Clube Atlântico — sala técnica",
+      "time": "10h21",
+      "background": {
+        "kind": "locker",
+        "variant": "afternoon",
+        "seed": 416,
+        "accent": "#8b8f9a"
+      },
+      "lines": [
+        {
+          "type": "dialogue",
+          "text": "Não é problema seu.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Rafael segura o olhar. Não insiste. Isso deveria ser um alívio, mas parece uma porta fechando devagar."
+        },
+        {
+          "type": "dialogue",
+          "text": "Tudo bem. Mas quando você decidir, me avisa. Eu não gosto de treinar alguém que já foi embora.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "narration",
+          "text": "Ele se levanta e vai para o campo. Você fica na sala, com a sensação de ter vencido uma discussão que não queria ganhar."
+        }
+      ],
+      "next": "c04-12"
+    },
+    {
+      "id": "c04-11c",
+      "title": "A resposta ensaiada",
+      "location": "Clube Atlântico — sala técnica",
+      "time": "10h21",
+      "background": {
+        "kind": "locker",
+        "variant": "afternoon",
+        "seed": 417,
+        "accent": "#8b8f9a"
+      },
+      "lines": [
+        {
+          "type": "dialogue",
+          "text": "Estou bem. Só preciso treinar mais.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "A frase sai limpa. Rápida. Ensaiada sem que você percebesse."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você está bem? Não. Mas se não quer falar comigo, fale com alguém. Não com o campo.",
+          "speaker": "rafael"
+        },
+        {
+          "type": "narration",
+          "text": "Ele não espera resposta. Na porta, para por um segundo."
+        },
+        {
+          "type": "dialogue",
+          "text": "O campo não devolve o que você grita para ele.",
+          "speaker": "rafael"
+        }
+      ],
+      "next": "c04-12"
+    },
+    {
+      "id": "c04-12",
+      "title": "Mariana",
+      "location": "Clube Atlântico — portão principal",
+      "time": "18h07",
+      "background": {
+        "kind": "gate",
+        "variant": "evening",
+        "seed": 418,
+        "accent": "#d2a36a"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "Mariana está no portão principal quando o treino termina. Não é uma visita. É uma cobrança feita com calma."
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu fiquei preocupada. Você não voltou para casa ontem.",
+          "speaker": "mariana"
+        },
+        {
+          "type": "narration",
+          "text": "Ela não pergunta se você está bem. Sabe que a resposta seria automática."
+        },
+        {
+          "type": "dialogue",
+          "text": "Você vai contar para ela sobre a seleção? Sobre o que está em jogo? Ou vai deixar ela descobrir quando você não puder mais esconder?",
+          "speaker": "mariana"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c04-mariana-honest",
+          "text": "“Eu vou contar. Hoje. Sobre a seleção, sobre o dinheiro, sobre tudo.”",
+          "next": "c04-13",
+          "effects": [
+            "mariana_honest"
+          ]
+        },
+        {
+          "id": "c04-mariana-promise",
+          "text": "“Deixa eu resolver. Quando eu for selecionado, tudo muda.”",
+          "next": "c04-13",
+          "effects": [
+            "mariana_promise"
+          ]
+        },
+        {
+          "id": "c04-mariana-distance",
+          "text": "“Eu não pedi para você vigiar a minha vida.”",
+          "next": "c04-13",
+          "effects": [
+            "mariana_distance"
+          ]
+        }
+      ],
+      "summary": "Mariana cobra uma honestidade que você ainda não sabe se pode dar."
+    },
+    {
+      "id": "c04-13",
+      "title": "A véspera",
+      "location": "Casa",
+      "time": "22h31",
+      "background": {
+        "kind": "home",
+        "variant": "night",
+        "seed": 419,
+        "accent": "#c38f5b"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "À noite, a casa está quieta. Mariana dorme cedo porque o turno começa antes do sol. Você arruma a mochila pela terceira vez."
+        },
+        {
+          "type": "narration",
+          "text": "Você contou a verdade. Não foi uma conversa fácil. Mariana chorou, depois brigou, depois ficou em silêncio. No fim, disse que não queria que você desistisse por ela.",
+          "when": {
+            "flags": [
+              "mariana_honest"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Você não contou tudo. Prometeu que resolveria. A promessa ficou no ar, entre você e o teto.",
+          "when": {
+            "flags": [
+              "mariana_promise"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Mariana não respondeu à sua última mensagem. Você não sabe se ela está com raiva ou só cansada. As duas coisas doem.",
+          "when": {
+            "flags": [
+              "mariana_distance"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Mariana entra no quarto e deixa uma garrafa de água na mesa. Não fala do treino. Não fala da seleção."
+        },
+        {
+          "type": "dialogue",
+          "text": "Eu não quero que você faça isso por mim.",
+          "speaker": "mariana"
+        },
+        {
+          "type": "thought",
+          "text": "Eu sei. Mas eu ainda não sei se faço por mim.",
+          "speaker": "player"
+        },
+        {
+          "type": "narration",
+          "text": "Amanhã é a última avaliação. Você apaga a luz e fica olhando para o teto até o sono chegar."
+        }
+      ],
+      "next": "c04-14"
+    },
+    {
+      "id": "c04-14",
+      "title": "Antes de dormir",
+      "location": "Casa",
+      "time": "23h48",
+      "background": {
+        "kind": "home",
+        "variant": "night",
+        "seed": 420,
+        "accent": "#c38f5b"
+      },
+      "lines": [
+        {
+          "type": "narration",
+          "text": "O celular ilumina o quarto. Três mensagens. Uma de Lucas: “Amanhã não erra o passe.” Outra de Gabriel: “Você vai estar lá?” Outra de Mariana: “Boa sorte. Independente do que aconteça.”",
+          "when": {
+            "anyFlags": [
+              "lucas_alliance",
+              "gabriel_bond",
+              "gabriel_trust"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "O celular ilumina o quarto. Só uma mensagem. De Mariana: “Boa sorte. Independente do que aconteça.”",
+          "when": {
+            "notFlags": [
+              "lucas_alliance",
+              "gabriel_bond",
+              "gabriel_trust"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "text": "Amanhã é só mais um treino. Não é a sua vida inteira.",
+          "speaker": "rafael",
+          "when": {
+            "flags": [
+              "rafael_trust"
+            ]
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Rafael não mandou mensagem. Você imagina a voz dele dizendo que a última avaliação não decide nada. Não consegue acreditar.",
+          "when": {
+            "notFlags": [
+              "rafael_trust"
+            ]
+          }
+        },
+        {
+          "type": "thought",
+          "text": "Talvez a última avaliação não decida quem você é. Mas decide o que você vai poder tentar amanhã. E, por enquanto, isso é suficiente.",
+          "speaker": "player"
+        }
+      ],
+      "summary": "A véspera termina com mensagens, silêncios e a pergunta que amanhã vai responder."
+    }
+  ]
+}
