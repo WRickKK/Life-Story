@@ -1,0 +1,204 @@
+{
+  "id": "rumo-a-loud",
+  "order": 2,
+  "title": "Rumo à LOUD",
+  "tagline": "O sonho cabe em uma madrugada mal dormida.",
+  "category": "Esports / VALORANT",
+  "description": "Davi tem dezessete anos, uma mira razoável e quase nenhuma noção do que é jogar competitivamente. Em cinco dias, ele descobre que chegar à LOUD exige muito mais do que acertar tiros.",
+  "objective": "Aprender os fundamentos do jogo competitivo, construir confiança com uma equipe e dar o primeiro passo real rumo ao cenário profissional.",
+  "duration": "5 dias",
+  "durationShort": "Dias 01–05",
+  "availability": "available",
+  "availabilityLabel": "Disponível",
+  "ageRange": {
+    "min": 16,
+    "max": 18
+  },
+  "cover": {
+    "scene": "loud",
+    "variant": "day",
+    "accent": "#19c2b8",
+    "seed": 2
+  },
+  "intro": [
+    "O computador liga com um chiado que Davi já aprendeu a ignorar. A cadeira range, o ventilador gira torto e o mundo lá fora continua acordando sem pedir licença. Dentro da tela, existe uma chance de ser visto.",
+    "Caio aparece no meio disso como quem não tem pressa: um ex-jogador que já viu talento demais desistir no primeiro treino ruim. Ele não promete carreira. Promete cinco dias de conversa, correção e partidas. O resto depende de Davi — e da vida que continua acontecendo entre uma aula e outra."
+  ],
+  "context": "Davi mora com a mãe em Vila Nova, na periferia de uma capital. A estrutura é simples: um PC antigo que roda o jogo no mínimo, internet que cai quando chove e um boné que ele usa até em casa. O sonho de chegar à LOUD é grande; o dinheiro, não.",
+  "characterBrief": "Um adolescente no começo de verdade. Tem reflexo, tem vontade, mas ainda confunde jogar bem com saber jogar. Precisa aprender a ouvir, errar em público e continuar.",
+  "journey": {
+    "setting": "Vila Nova, entre quarto, escola, lan house e partidas online",
+    "tone": "Descoberta, disciplina e pertencimento",
+    "opening": "O primeiro contato não é uma proposta. É uma pergunta feita por alguém que reconhece um começo quando vê.",
+    "promise": "Cinco dias separam Davi de uma vaga em um campeonato interescolar — e de entender que o caminho até a LOUD começa muito antes do primeiro contrato.",
+    "chapters": 5,
+    "unitLabel": "dias",
+    "endings": 1
+  },
+  "origins": [
+    {
+      "id": "lanhouse",
+      "name": "Lan house do bairro",
+      "description": "Aprendeu a dividir teclado, fone e paciência com quem chegava primeiro.",
+      "note": "Leitura de ambiente"
+    },
+    {
+      "id": "celular",
+      "name": "Celular emprestado",
+      "description": "Jogou muito tempo no aparelho da mãe, com o dedo cobrindo metade da tela.",
+      "note": "Adaptação"
+    },
+    {
+      "id": "streams",
+      "name": "Videoaulas e streams",
+      "description": "Estudou o jogo assistindo a quem já estava lá, anotando tudo em um caderno.",
+      "note": "Conhecimento teórico"
+    },
+    {
+      "id": "escola",
+      "name": "Grupo da escola",
+      "description": "Aprendeu a jogar em equipe com amigos que gritavam mais do que combinavam.",
+      "note": "Convivência"
+    }
+  ],
+  "traits": [
+    {
+      "id": "foco",
+      "name": "Foco",
+      "description": "Consegue ficar mais tempo no problema do que na vontade de desistir.",
+      "icon": "target"
+    },
+    {
+      "id": "curiosidade",
+      "name": "Curiosidade",
+      "description": "Pergunta por que perdeu antes de perguntar com quem perdeu.",
+      "icon": "eye"
+    },
+    {
+      "id": "disciplina",
+      "name": "Disciplina",
+      "description": "Repete o básico mesmo quando ninguém está olhando.",
+      "icon": "flame"
+    },
+    {
+      "id": "calma",
+      "name": "Calma",
+      "description": "Não transforma um round perdido em uma tarde inteira perdida.",
+      "icon": "wave"
+    },
+    {
+      "id": "ousadia",
+      "name": "Ousadia",
+      "description": "Prefere tentar uma jogada difícil a morrer esperando.",
+      "icon": "mountain"
+    },
+    {
+      "id": "teimosia",
+      "name": "Teimosia",
+      "description": "Quando acredita em alguma coisa, precisa de prova para mudar de ideia.",
+      "icon": "star"
+    }
+  ],
+  "creation": {
+    "heading": "Quem vai encarar essa?",
+    "lead": "Davi já tem nome, idade e um boné. O resto — de onde vem seu jogo e o que você carrega — é você quem decide.",
+    "originLabel": "De onde vem seu jogo?",
+    "originHint": "Escolha o começo que mais parece com a sua história.",
+    "accentLabel": "Cor do boné",
+    "accentHint": "Essa cor aparece no boné de Davi durante toda a jornada.",
+    "nameHint": "Davi é o protagonista desta história. Você pode manter ou ajustar o nome.",
+    "defaultName": "Davi",
+    "defaultAge": 17,
+    "capColors": [
+      {
+        "id": "turquesa",
+        "name": "Turquesa",
+        "value": "#19c2b8",
+        "deep": "#0b4f4a",
+        "note": "A cor de quem ainda está aprendendo a ocupar espaço."
+      },
+      {
+        "id": "amarelo",
+        "name": "Amarelo",
+        "value": "#f2b544",
+        "deep": "#6b4a12",
+        "note": "Para quem não quer passar despercebido."
+      },
+      {
+        "id": "roxo",
+        "name": "Roxo",
+        "value": "#8b7cf6",
+        "deep": "#342c72",
+        "note": "Silencioso, mas difícil de ignorar."
+      },
+      {
+        "id": "laranja",
+        "name": "Laranja",
+        "value": "#ff7a45",
+        "deep": "#71290f",
+        "note": "A cor de quem entra primeiro."
+      }
+    ],
+    "clothingLabel": "Roupa do dia a dia",
+    "clothingHint": "A roupa aparece no retrato de Davi durante a história.",
+    "clothing": [
+      {
+        "id": "moletom",
+        "name": "Moletom escuro",
+        "note": "Confortável para treinar e para esconder o frio."
+      },
+      {
+        "id": "camisa",
+        "name": "Camisa do time",
+        "note": "Ainda sem patrocínio. Já com nome nas costas."
+      },
+      {
+        "id": "jaqueta",
+        "name": "Jaqueta jeans",
+        "note": "A mesma de todo dia. A que aguenta sol e chuva."
+      }
+    ]
+  },
+  "days": [
+    {
+      "id": "day-01",
+      "number": 1,
+      "title": "O primeiro contato",
+      "tagline": "Antes de aprender a jogar, é preciso admitir o que ainda não se sabe.",
+      "summary": "A rotina, a escola, o quarto e a conversa que coloca Caio no caminho de Davi.",
+      "available": true
+    },
+    {
+      "id": "day-02",
+      "number": 2,
+      "title": "Onde você se encaixa?",
+      "tagline": "Cada função cria espaço para alguém. Nenhuma vence sozinha.",
+      "summary": "As funções do jogo, a escolha inicial de Davi e a primeira partida de verdade.",
+      "available": true
+    },
+    {
+      "id": "day-03",
+      "number": 3,
+      "title": "Mecânica e rotina",
+      "tagline": "A mira abre a porta. O posicionamento decide se você entra.",
+      "summary": "Treino, trabalho escolar, família e a descoberta de que tempo também é recurso.",
+      "available": true
+    },
+    {
+      "id": "day-04",
+      "number": 4,
+      "title": "Aprender a jogar em equipe",
+      "tagline": "Cinco pessoas falando não são uma equipe. Cinco pessoas ouvindo, talvez.",
+      "summary": "Comunicação, conflito e o convite para um campeonato interescolar.",
+      "available": true
+    },
+    {
+      "id": "day-05",
+      "number": 5,
+      "title": "Uma possibilidade real",
+      "tagline": "Ainda não é a LOUD. Mas é o primeiro lugar em que o sonho tem nome.",
+      "summary": "A equipe se conhece, as funções se chocam e a primeira sessão coletiva acontece.",
+      "available": true
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { listStories } from '../../services/story-service.js';
 import { escapeHtml } from '../../utils/dom.js';
 import { sceneBlock } from '../art/scene.js';
+import { loudSceneBlock } from '../art/loud-scene.js';
 import { icon } from '../components/icons.js';
 import { statusBadge, topbar } from '../components/layout.js';
 
@@ -11,18 +12,30 @@ function storyCard(story, index) {
   const coverAttrs = href
     ? `href="${href}" aria-label="Explorar ${escapeHtml(story.title)}"`
     : 'aria-hidden="true"';
+  const isLoud = story.id === 'rumo-a-loud';
+  const cover = isLoud
+    ? loudSceneBlock({
+        kind: story.cover.scene ?? 'loud',
+        idPrefix: `cover-${story.id}`,
+        variant: story.cover.variant ?? 'day',
+        seed: story.cover.seed ?? 7,
+        accent: story.cover.accent,
+        veil: 'bottom',
+        className: 'loud-scene--card',
+      })
+    : sceneBlock({
+        kind: story.cover.scene ?? 'stadium',
+        idPrefix: `cover-${story.id}`,
+        variant: story.cover.variant ?? 'night',
+        seed: story.cover.seed ?? 7,
+        accent: story.cover.accent,
+        veil: 'bottom',
+      });
 
   return `
     <article class="story-card ${available ? '' : 'story-card--locked'} reveal" style="--delay:${120 + index * 80}ms">
-      <${coverTag} class="story-card__cover" ${coverAttrs}>
-        ${sceneBlock({
-          kind: story.cover.scene ?? 'stadium',
-          idPrefix: `cover-${story.id}`,
-          variant: story.cover.variant ?? 'night',
-          seed: story.cover.seed ?? 7,
-          accent: story.cover.accent,
-          veil: 'bottom',
-        })}
+      <${coverTag} class="story-card__cover ${isLoud ? 'story-card__cover--loud' : ''}" ${coverAttrs}>
+        ${cover}
         <div class="story-card__cover-top">
           ${statusBadge(story)}
           <span class="story-card__index">Jornada ${String(index + 1).padStart(2, '0')}</span>

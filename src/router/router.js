@@ -7,6 +7,7 @@ import { libraryScreen } from '../ui/screens/library.js';
 import { storyDetailScreen } from '../ui/screens/story-detail.js';
 import { createCharacterScreen } from '../ui/screens/create-character.js';
 import { journeyScreen } from '../ui/screens/journey.js';
+import { loudScreen } from '../ui/screens/loud.js';
 import { settingsScreen } from '../ui/screens/settings.js';
 import { notFoundScreen } from '../ui/screens/not-found.js';
 
@@ -17,6 +18,7 @@ const routeDefinitions = [
   { pattern: '/story/:id', screen: storyDetailScreen },
   { pattern: '/create/:id', screen: createCharacterScreen },
   { pattern: '/journey', screen: journeyScreen },
+  { pattern: '/loud', screen: loudScreen },
   { pattern: '/settings', screen: settingsScreen },
 ];
 

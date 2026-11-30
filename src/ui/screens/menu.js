@@ -1,5 +1,8 @@
 import { getJourney } from '../../store/journey-store.js';
 import { getRun } from '../../store/run-store.js';
+import { getLoudJourney } from '../../store/loud-journey.js';
+import { getLoudRun } from '../../store/loud-store.js';
+import { getLoudDayByNumber } from '../../data/stories/rumo-a-loud/days/index.js';
 import { sceneBlock } from '../art/scene.js';
 import { icon } from '../components/icons.js';
 import { topbar } from '../components/layout.js';
@@ -31,12 +34,59 @@ function describeProgress(run) {
   return run.chapterComplete ? `Fim do Capítulo ${roman}` : `Capítulo ${roman} em andamento`;
 }
 
-export async function menuScreen() {
+function describeLoudProgress(run) {
+  if (!run) return 'Dia 01 · pronto para começar';
+  if (run.finished) return 'Fim da versão atual';
+  const number = Number(run.day) || 1;
+  const day = getLoudDayByNumber(number);
+  const title = day?.title ?? 'em andamento';
+  return `Dia ${String(number).padStart(2, '0')} · ${title}`;
+}
+
+function activeJourney() {
   const journey = getJourney();
   const run = journey ? getRun(journey.storyId) : null;
-  const hasSave = Boolean(journey);
+  const loudJourney = getLoudJourney();
+  const loudRun = loudJourney ? getLoudRun() : null;
+
+  const candidates = [];
+  if (journey) {
+    candidates.push({
+      kind: 'base',
+      journey,
+      run,
+      updatedAt: run?.updatedAt ?? journey.updatedAt ?? '',
+    });
+  }
+  if (loudJourney) {
+    candidates.push({
+      kind: 'loud',
+      journey: loudJourney,
+      run: loudRun,
+      updatedAt: loudRun?.updatedAt ?? loudJourney.updatedAt ?? '',
+    });
+  }
+
+  candidates.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  return candidates[0] ?? null;
+}
+
+function resumeHref(active) {
+  return active?.kind === 'loud' ? '#/loud' : '#/journey';
+}
+
+function progressLabel(active) {
+  return active?.kind === 'loud'
+    ? describeLoudProgress(active.run)
+    : describeProgress(active?.run);
+}
+
+
+export async function menuScreen() {
+  const active = activeJourney();
+  const hasSave = Boolean(active);
   const continueDescription = hasSave
-    ? `${journey.character.name} · ${describeProgress(run)}`
+    ? `${active.journey.character.name} · ${progressLabel(active)}`
     : 'Nenhuma jornada salva';
 
   const element = document.createElement('main');
@@ -47,10 +97,10 @@ export async function menuScreen() {
     ? `
       <div class="resume-panel">
         <p class="eyebrow">Em andamento</p>
-        <p class="resume-panel__story">${escapeHtml(journey.storyTitle)}</p>
-        <p class="resume-panel__name">${escapeHtml(journey.character.name)}, ${journey.character.age} anos</p>
-        <p class="resume-panel__stage">${escapeHtml(describeProgress(run))}</p>
-        <a class="text-link" href="#/journey">Retomar jornada ${icon('arrowRight')}</a>
+        <p class="resume-panel__story">${escapeHtml(active.journey.storyTitle)}</p>
+        <p class="resume-panel__name">${escapeHtml(active.journey.character.name)}, ${active.journey.character.age} anos</p>
+        <p class="resume-panel__stage">${escapeHtml(progressLabel(active))}</p>
+        <a class="text-link" href="${resumeHref(active)}">Retomar jornada ${icon('arrowRight')}</a>
       </div>`
     : `
       <div class="resume-panel resume-panel--empty">
@@ -129,7 +179,7 @@ export async function menuScreen() {
   `;
 
   element.querySelector('[data-action="continue"]').addEventListener('click', () => {
-    const current = getJourney();
+    const current = activeJourney();
     if (!current) {
       openModal({
         title: 'Nenhuma jornada encontrada',
@@ -149,7 +199,7 @@ export async function menuScreen() {
       });
       return;
     }
-    window.location.hash = '#/journey';
+    window.location.hash = resumeHref(current);
   });
 
   return {

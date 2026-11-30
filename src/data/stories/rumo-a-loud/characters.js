@@ -1,0 +1,106 @@
+const characters = [
+  {
+    id: 'player',
+    name: 'Davi',
+    role: 'Você',
+    age: 17,
+    accent: '#19c2b8',
+    deep: '#0b4f4a',
+    look: {
+      skin: '#8a5a3b',
+      hair: '#1c1410',
+      shirt: '#f2b544',
+      hoodie: '#20344a',
+      style: 'cap',
+    },
+    brief: 'Dezessete anos, mira razoável e um sonho maior do que o quarto onde ele cabe.',
+  },
+  {
+    id: 'caio',
+    name: 'Caio',
+    role: 'Analista e treinador',
+    age: 23,
+    accent: '#f2b544',
+    deep: '#6b4a12',
+    look: { skin: '#c98d63', hair: '#241c17', shirt: '#131c2b', hoodie: '#2b3d52', style: 'short' },
+    brief: 'Fala pouco e explica bem. Já viu talento demais se perder por pressa.',
+  },
+  {
+    id: 'lucas',
+    name: 'Lucas',
+    role: 'Amigo de escola',
+    age: 17,
+    accent: '#ff6b6b',
+    deep: '#6d1f27',
+    look: { skin: '#7a4a2d', hair: '#17110d', shirt: '#e4573f', hoodie: '#26384a', style: 'curly' },
+    brief: 'Organiza tudo no grito e esquece metade. Não larga um amigo no meio do caminho.',
+  },
+  {
+    id: 'mae',
+    name: 'Márcia',
+    role: 'Mãe de Davi',
+    age: 41,
+    accent: '#f7a072',
+    deep: '#6b3a24',
+    look: { skin: '#8f5c3d', hair: '#2a1a13', shirt: '#b45f4c', hoodie: '#3f4b5a', style: 'bun' },
+    brief: 'Trabalha cedo, volta tarde e ainda encontra tempo para perguntar do dia.',
+  },
+  {
+    id: 'helena',
+    name: 'Helena',
+    role: 'Professora de Português',
+    age: 38,
+    accent: '#8b7cf6',
+    deep: '#342c72',
+    look: { skin: '#d6a17b', hair: '#3a2418', shirt: '#6d5bd0', hoodie: '#2b2f4a', style: 'bun' },
+    brief: 'Não acredita em desculpa bonita. Acredita em trabalho entregue.',
+  },
+  {
+    id: 'bia',
+    name: 'Bia',
+    role: 'Colega de escola',
+    age: 17,
+    accent: '#57c785',
+    deep: '#1f5a3a',
+    look: { skin: '#6f4329', hair: '#1d1410', shirt: '#3aa76d', hoodie: '#243a34', style: 'long' },
+    brief: 'Fala o necessário, cobra o combinado e tem paciência curta para enrolação.',
+  },
+  {
+    id: 'rafael',
+    name: 'Rafael',
+    role: 'Duelista',
+    age: 17,
+    accent: '#ff8a3d',
+    deep: '#71320f',
+    look: { skin: '#b97a52', hair: '#15100d', shirt: '#ef6a33', hoodie: '#2a2f3c', style: 'fade' },
+    brief: 'Confia na própria mira, gosta de decidir rápido e ainda está aprendendo a ouvir.',
+  },
+  {
+    id: 'joao',
+    name: 'João',
+    role: 'Controlador',
+    age: 17,
+    accent: '#6ea8ff',
+    deep: '#1d3f78',
+    look: { skin: '#d2a078', hair: '#2b1b12', shirt: '#3d6fbd', hoodie: '#1f2a3d', style: 'short' },
+    brief: 'Estuda linha de visão como quem estuda matemática. Odeia barulho sem informação.',
+  },
+  {
+    id: 'pedro',
+    name: 'Pedro',
+    role: 'Iniciador',
+    age: 16,
+    accent: '#c7f464',
+    deep: '#4a5c14',
+    look: { skin: '#9a6541', hair: '#24170f', shirt: '#93b53c', hoodie: '#2b3324', style: 'capBack' },
+    brief: 'Faz piada antes de admitir nervoso. Quando acerta uma leitura, não deixa ninguém esquecer.',
+  },
+];
+
+export const loudCharacters = characters;
+
+export function findLoudCharacter(id) {
+  return characters.find((character) => character.id === id) ?? null;
+}
+
+export default characters;

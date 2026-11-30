@@ -1,7 +1,9 @@
 import { getStory } from '../../services/story-service.js';
 import { getJourney } from '../../store/journey-store.js';
+import { getLoudJourney } from '../../store/loud-journey.js';
 import { escapeHtml } from '../../utils/dom.js';
 import { sceneBlock } from '../art/scene.js';
+import { loudSceneBlock } from '../art/loud-scene.js';
 import { icon } from '../components/icons.js';
 import { statusBadge, topbar } from '../components/layout.js';
 
@@ -24,17 +26,24 @@ export async function storyDetailScreen({ params }) {
   if (!story) return storyMissing();
 
   const available = story.availability === 'available';
-  const hasJourney = getJourney()?.storyId === story.id;
+  const isLoud = story.id === 'rumo-a-loud';
+  const hasJourney = isLoud
+    ? getLoudJourney()?.storyId === story.id
+    : getJourney()?.storyId === story.id;
+  const journeyHref = isLoud ? '#/loud' : '#/journey';
   const paragraphMarkup = story.intro.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('');
   const ageLabel = story.ageRange ? `${story.ageRange.min} a ${story.ageRange.max} anos` : '—';
-
-  const element = document.createElement('main');
-  element.className = 'screen screen--story';
-  element.dataset.screen = 'story';
-
-  element.innerHTML = `
-    <section class="story-hero" aria-labelledby="story-title">
-      ${sceneBlock({
+  const heroScene = isLoud
+    ? loudSceneBlock({
+        kind: story.cover.scene ?? 'loud',
+        idPrefix: `hero-${story.id}`,
+        variant: story.cover.variant ?? 'day',
+        seed: story.cover.seed ?? 7,
+        accent: story.cover.accent,
+        veil: 'bottom',
+        className: 'loud-scene--story-hero',
+      })
+    : sceneBlock({
         kind: story.cover.scene ?? 'stadium',
         idPrefix: `hero-${story.id}`,
         variant: story.cover.variant ?? 'night',
@@ -42,7 +51,15 @@ export async function storyDetailScreen({ params }) {
         accent: story.cover.accent,
         veil: 'bottom',
         className: 'scene--story-hero',
-      })}
+      });
+
+  const element = document.createElement('main');
+  element.className = 'screen screen--story';
+  element.dataset.screen = 'story';
+
+  element.innerHTML = `
+    <section class="story-hero" aria-labelledby="story-title">
+      ${heroScene}
 
       <div class="page-shell story-hero__shell">
         ${topbar({ backHref: '#/stories', backLabel: 'Histórias', meta: story.category })}
@@ -67,7 +84,7 @@ export async function storyDetailScreen({ params }) {
             </div>
             <div class="story-hero__meta-item">
               <span>${icon('stories')} Estrutura</span>
-              <strong>${story.journey?.chapters ?? 1} capítulos</strong>
+              <strong>${story.journey?.chapters ?? 1} ${escapeHtml(story.journey?.unitLabel ?? 'capítulos')}</strong>
             </div>
           </div>
 
@@ -75,7 +92,7 @@ export async function storyDetailScreen({ params }) {
             ${
               available
                 ? hasJourney
-                  ? `<a class="btn btn--primary btn--large" href="#/journey">Continuar jornada ${icon('arrowRight')}</a>
+                  ? `<a class="btn btn--primary btn--large" href="${journeyHref}">Continuar jornada ${icon('arrowRight')}</a>
                      <a class="btn btn--quiet" href="#/create/${story.id}">Recomeçar do início</a>`
                   : `<a class="btn btn--primary btn--large" href="#/create/${story.id}">Começar jornada ${icon('arrowRight')}</a>
                      <a class="btn btn--quiet" href="#/stories">Voltar ao catálogo</a>`
@@ -125,7 +142,7 @@ export async function storyDetailScreen({ params }) {
         ${
           available
             ? hasJourney
-              ? `<a class="btn btn--primary btn--wide" href="#/journey">Continuar jornada ${icon('arrowRight')}</a>
+              ? `<a class="btn btn--primary btn--wide" href="${journeyHref}">Continuar jornada ${icon('arrowRight')}</a>
                  <p class="story-aside__footnote">Sua jornada está salva neste dispositivo.</p>`
               : `<a class="btn btn--primary btn--wide" href="#/create/${story.id}">Preparar personagem ${icon('arrowRight')}</a>
                  <p class="story-aside__footnote">Nenhum caminho é definitivo até você escolher.</p>`

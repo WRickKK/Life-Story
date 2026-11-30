@@ -1,0 +1,500 @@
+import { n, t, d, m, c, s } from './build.js';
+
+const day02 = {
+  id: 'day-02',
+  number: 2,
+  title: 'Onde você se encaixa?',
+  tagline: 'Cada função cria espaço para alguém. Nenhuma vence sozinha.',
+  summary: 'As funções do jogo, a escolha inicial de Davi e a primeira partida de verdade.',
+  start: 'd2-01',
+  startTime: '07:10',
+  endTime: '22:20',
+  scenes: [
+    s({
+      id: 'd2-01',
+      title: 'O dia seguinte',
+      location: 'Escola Estadual Vila Nova · corredor',
+      time: '07:10',
+      background: { kind: 'escola', variant: 'corredor', accent: '#6ea8ff' },
+      lines: [
+        n('Davi chega antes do sinal. O corredor ainda está pela metade, e o barulho de tênis no piso vem em ondas. Bia está encostada no bebedouro, com o caderno aberto contra o peito.'),
+        d('bia', 'Você sumiu ontem depois da aula.'),
+        d('player', 'Tive uma coisa.'),
+        d('bia', 'Todo mundo tem uma coisa. O trabalho é hoje.'),
+        n('Ela não fala com raiva. Fala como quem já fez a conta e sabe quanto falta.'),
+        d('bia', 'Eu fiz a introdução. Lucas disse que fazia a conclusão. Você ficou com a análise.'),
+        t('A análise. A parte que eu não li.'),
+        d('bia', 'A gente apresenta depois do intervalo. Se você não trouxer nada, eu preciso saber agora.'),
+      ],
+      choices: [
+        c('d2-01-a', 'Assumir que não fiz e pedir quinze minutos para resolver com ela.', 'd2-02', {
+          advance: 4,
+          effects: ['d2:honesto'],
+          changes: { stats: { trabalhoEquipe: 1 }, relationships: { bia: 2 } },
+          feedback: 'Bia respira fundo. “Menos mal. Eu prefiro ouvir isso agora do que na frente da sala.”',
+        }),
+        c('d2-01-b', 'Dizer que está pronto e correr para montar alguma coisa.', 'd2-02', {
+          advance: 3,
+          effects: ['d2:blefe'],
+          changes: { stats: { leitura: 1 }, relationships: { bia: -1 } },
+          feedback: 'A mentira sai fácil. O problema é que Bia conhece o seu rosto quando ele está mentindo.',
+        }),
+        c('d2-01-c', 'Chamar Lucas e dividir o que cada um ainda precisa fazer.', 'd2-02', {
+          advance: 5,
+          effects: ['d2:organizou'],
+          changes: { stats: { trabalhoEquipe: 1 }, relationships: { lucas: 2 } },
+          feedback: 'Lucas abre o caderno no meio. Tem um campo de futebol desenhado, mas também tem três tópicos escritos.',
+        }),
+      ],
+    }),
+
+    s({
+      id: 'd2-02',
+      title: 'A parte que faltava',
+      location: 'Sala 12 · antes da aula',
+      time: '07:26',
+      background: { kind: 'escola', variant: 'sala', accent: '#8b7cf6' },
+      lines: [
+        n('A sala está vazia. O quadro ainda guarda a última conta de matemática. Bia abre o caderno no meio e aponta a análise com a caneta.'),
+        d('bia', 'O conto fala de alguém que volta para casa e não reconhece mais o lugar. A gente precisa dizer o que isso significa, não só o que aconteceu.'),
+        m('lucas', 'eu posso falar da parte do rio. eu entendi o rio'),
+        d('player', 'O rio é o tempo?'),
+        d('bia', 'Pode ser. Mas precisa de prova no texto.'),
+        n('O relógio da parede marca sete e trinta e três. A primeira aula começa em sete minutos. O treino com Caio é às duas.'),
+        t('Se eu ficar, perco o ônibus das duas. Se eu sair, ela fica sozinha outra vez.'),
+      ],
+      choices: [
+        c('d2-02-a', 'Ficar e terminar a análise junto com Bia.', 'd2-03', {
+          advance: 42,
+          effects: ['d2:projeto_ok'],
+          changes: { stats: { conhecimento: 1, trabalhoEquipe: 1.5 }, relationships: { bia: 3 }, energy: -4 },
+          feedback: 'Vocês escrevem rápido, corrigindo um ao outro. Quando o sinal toca, o texto tem forma — e você sabe o que ele diz.',
+        }),
+        c('d2-02-b', 'Sair na hora certa e deixar a conclusão com Bia.', 'd2-03', {
+          advance: 18,
+          effects: ['d2:projeto_incompleto'],
+          changes: { stats: { posicionamento: 0.5 }, relationships: { bia: -2, lucas: -1 }, energy: 2 },
+          feedback: 'Você entrega sua parte pela metade. Bia lê, dobra o papel e guarda sem dizer nada.',
+        }),
+        c('d2-02-c', 'Pedir que Bia mande os tópicos e prometer terminar à noite.', 'd2-03', {
+          advance: 24,
+          effects: ['d2:promessa'],
+          changes: { stats: { comunicacao: 1 }, relationships: { bia: 1 } },
+          feedback: 'Ela manda os tópicos na hora. “Se você não mandar até as nove, eu escrevo sozinha e coloco meu nome só.”',
+        }),
+      ],
+    }),
+
+    s({
+      id: 'd2-03',
+      title: 'O almoço e o ônibus',
+      location: 'Cozinha de casa',
+      time: '12:26',
+      background: { kind: 'cozinha', variant: 'tarde', accent: '#f7a072' },
+      lines: [
+        n('O arroz da panela ainda está morno. Na porta da geladeira, um bilhete na letra da sua mãe: “Chego tarde. Tem comida. Não deixa a louça.”'),
+        n('A carteira tem vinte e três reais. O ônibus até a lan house custa quatro. A entrada do treino é gratuita hoje, porque Caio conseguiu a sala emprestada. Só hoje.'),
+        t('Se eu almoçar aqui, dá tempo. Se eu quiser chegar cedo, preciso sair agora.'),
+        n('O celular vibra com uma mensagem do grupo: “Quem chegar primeiro escolhe PC. Os ruins ficam com o teclado que gruda.”'),
+      ],
+      choices: [
+        c('d2-03-a', 'Almoçar em casa e pegar o ônibus depois.', 'd2-04', {
+          advance: 52,
+          changes: { energy: 14, money: -4 },
+          feedback: 'Você come com calma, lava o prato e sai. O ônibus chega às 13h32. Ainda dá tempo.',
+        }),
+        c('d2-03-b', 'Comprar um lanche na padaria e ir andando para economizar o ônibus.', 'd2-04', {
+          advance: 38,
+          effects: ['d2:andou'],
+          changes: { energy: 4, money: -7, stats: { movimentacao: 0.5 } },
+          feedback: 'O sol castiga o asfalto. Você chega suado, mas chega antes de todo mundo.',
+        }),
+        c('d2-03-c', 'Não almoçar e guardar o dinheiro para a semana.', 'd2-04', {
+          advance: 30,
+          effects: ['d2:fome'],
+          changes: { energy: -9, money: 0 },
+          feedback: 'Você bebe água, veste o boné e sai. O estômago reclama no meio do caminho.',
+        }),
+      ],
+    }),
+
+    s({
+      id: 'd2-04',
+      title: 'Cinco cadeiras, cinco funções',
+      location: 'Lan house Nova Era · sala de treino',
+      time: '13:44',
+      background: { kind: 'lanhouse', variant: 'tarde', accent: '#19c2b8' },
+      lines: [
+        n('A sala tem seis computadores enfileirados e um ar-condicionado que não decide se funciona ou não. Caio está de pé, com um caderno na mão. Ao lado dele, três rostos que Davi conhece de comentários e vídeos.'),
+        d('caio', 'Essa é a formação de hoje. Rafael, João, Pedro e Davi. A ideia não é montar o melhor time da cidade. É montar um time que saiba por que está perdendo.'),
+        d('rafael', 'E eu jogo de quê?'),
+        d('caio', 'Você já sabe. Duelista.'),
+        n('Rafael olha para Davi. Não é hostil. É só a avaliação de quem também quer o mesmo espaço.'),
+        d('joao', 'Eu fico de controlador. Já estudo as linhas de Costa.'),
+        d('pedro', 'Iniciador. Vou errar metade das entradas e você vai fingir que não viu.'),
+        d('caio', 'Davi. A gente conversou ontem. Você disse que joga de tudo. Aqui, “de tudo” não ajuda. O que você quer ser?'),
+      ],
+      choices: [
+        c('d2-04-a', '“Duelista. É onde eu consigo decidir o round.”', 'd2-05', {
+          advance: 6,
+          effects: ['role:duelista'],
+          changes: { role: 'duelista', stats: { mira: 1, posicionamento: 0.5 }, relationships: { caio: 2, rafael: -1 } },
+          feedback: 'Caio escreve uma palavra no caderno. Rafael cruza os braços, mas não discute.',
+        }),
+        c('d2-04-b', '“Duelista, mas quero aprender a jogar com o time antes de entrar sozinho.”', 'd2-05', {
+          advance: 6,
+          effects: ['role:duelista', 'postura:equipe'],
+          changes: { role: 'duelista', stats: { trabalhoEquipe: 1.5, mira: 0.5 }, relationships: { caio: 3, pedro: 1, rafael: 1 } },
+          feedback: 'Pedro bate a mão na mesa. “Aí sim. Duelista que espera o flash é outro jogo.”',
+        }),
+        c('d2-04-c', '“Quero ser duelista, mas preciso saber o que vocês esperam de mim.”', 'd2-05', {
+          advance: 7,
+          effects: ['role:duelista', 'postura:perguntou'],
+          changes: { role: 'duelista', stats: { leitura: 1.5, comunicacao: 0.5 }, relationships: { caio: 2, joao: 1 } },
+          feedback: 'João responde antes de Caio: “Que você morra primeiro, mas morra na entrada certa.” É quase uma piada. Quase.',
+        }),
+      ],
+    }),
+
+    s({
+      id: 'd2-05',
+      title: 'O primeiro plano',
+      location: 'Lan house Nova Era · antessala',
+      time: '14:18',
+      background: { kind: 'lanhouse', variant: 'tarde', accent: '#f2b544' },
+      lines: [
+        n('Caio desenha o mapa de Costa no verso de uma folha. Três caixas, duas escadas, um corredor estreito que ele chama de “a rua da morte”.'),
+        d('caio', 'Ataque. A gente vai jogar quatro rounds assim, depois troca. Quero ver decisão, não só tiro.'),
+        d('rafael', 'Eu entro primeiro.'),
+        d('pedro', 'Eu tenho o flash. Se você entrar antes, o flash chega depois de você morrer.'),
+        n('Rafael não responde. Caio olha para Davi.'),
+        d('caio', 'Davi. Como você quer entrar no primeiro contato?'),
+      ],
+      choices: [
+        c('d2-05-a', 'Esperar o flash do Pedro e entrar atrás do time.', 'd2-06', {
+          advance: 8,
+          effects: ['entrada:equipe'],
+          changes: { stats: { trabalhoEquipe: 1.5, posicionamento: 1 }, relationships: { pedro: 2, caio: 1 } },
+          feedback: 'Pedro ensaia a contagem com você duas vezes. “Três, dois, um. Quando eu soltar, você já está andando.”',
+        }),
+        c('d2-05-b', 'Entrar primeiro e abrir espaço para o Rafael vir atrás.', 'd2-06', {
+          advance: 8,
+          effects: ['entrada:solo'],
+          changes: { stats: { mira: 1.5, posicionamento: -0.5 }, relationships: { rafael: 1 } },
+          feedback: 'Rafael aprova com a cabeça. Caio não diz nada, mas escreve alguma coisa no caderno.',
+        }),
+        c('d2-05-c', 'Jogar mais recuado e trocar tiro com quem aparecer.', 'd2-06', {
+          advance: 8,
+          effects: ['entrada:passivo'],
+          changes: { stats: { leitura: 1, posicionamento: 0.5 } },
+          feedback: '“Isso não é duelista”, Rafael diz. Caio responde por você: “É uma escolha. Vamos ver se funciona.”',
+        }),
+      ],
+    }),
+
+    s({
+      id: 'd2-06',
+      title: 'Scrim · Costa',
+      location: 'Servidor privado · Costa',
+      time: '14:34',
+      background: { kind: 'lanhouse', variant: 'tarde', accent: '#19c2b8' },
+      lines: [
+        n('O primeiro round começa com o som metálico do spray e o barulho do ar-condicionado. Do outro lado, cinco jogadores com mais horas de treino do que Davi tem de escola.'),
+        t('É só um treino. É só um treino.'),
+        n('Caio fica atrás das cadeiras, sem falar. Quando o primeiro round termina, ele anota o placar no caderno como se fosse uma prova.'),
+      ],
+      match: {
+        id: 'scrim-costa-01',
+        title: 'Scrim · Costa',
+        map: 'Costa',
+        side: 'Ataque',
+        agent: 'Vetor',
+        target: 5,
+        difficulty: 0.44,
+        intro: 'Primeiro contato competitivo. A equipe ainda está aprendendo a falar.',
+        fillerLines: {
+          win: [
+            'João fecha a linha e a equipe troca dois por nenhum.',
+            'Pedro acerta o flash e a entrada vira uma procissão.',
+            'Rafael segura o bomb no chão e o outro time recua.',
+          ],
+          loss: [
+            'A equipe entra em fila e o outro time só espera.',
+            'O bomb fica sem cobertura e cai no chão do corredor.',
+            'João pede recuo, mas ninguém recua.',
+          ],
+        },
+        rounds: [
+          {
+            id: 'r1',
+            filler: 1,
+            context: 'Round 2 · o time tenta entrar no site A, mas o corredor está fechado por fumaça.',
+            success: 'Você espera a fumaça baixar, entra pelo canto e força o adversário a se mover. A equipe entra atrás.',
+            failure: 'Você atravessa a fumaça sem info. O primeiro tiro vem de onde você não estava olhando.',
+            choices: [
+              c('d2-06-a1', 'Pedir uma fumaça no corredor e entrar pelo canto com o Pedro.', 'd2-06', {
+                stat: 'trabalhoEquipe',
+                quality: 1,
+                risk: 'baixo',
+                success: 'A entrada funciona. Vocês trocam o corredor por espaço e plantam.',
+                failure: 'A fumaça cai torta. Você entra no espaço errado e o Pedro fica sem ângulo.',
+                gain: { stats: { trabalhoEquipe: 1, posicionamento: 0.6 }, relationships: { pedro: 1 } },
+              }),
+              c('d2-06-a2', 'Entrar sozinho antes de todo mundo, confiando na mira.', 'd2-06', {
+                stat: 'mira',
+                quality: -1,
+                risk: 'alto',
+                success: 'A aposta funciona. Você pega dois ângulos antes do time chegar.',
+                failure: 'Você entra sozinho e morre sem troca. O time fica olhando o corredor vazio.',
+                gain: { stats: { mira: 1, comunicacao: -0.4 }, relationships: { rafael: 0.5, caio: -0.5 } },
+              }),
+              c('d2-06-a3', 'Recuar e pedir que o time jogue pelo outro lado.', 'd2-06', {
+                stat: 'leitura',
+                quality: 1,
+                risk: 'baixo',
+                success: 'A rotação pega o outro time desprevenido. O site B cai quase sem tiro.',
+                failure: 'O time demora a rotacionar e perde o tempo. O plant é forçado no último segundo.',
+                gain: { stats: { leitura: 1, comunicacao: 0.5 } },
+              }),
+            ],
+          },
+          {
+            id: 'r2',
+            filler: 1,
+            context: 'Round 4 · o dinheiro acabou. É round de pistola contra fuzil e o time precisa segurar o espaço.',
+            success: 'Você usa a caixa como cobertura, força o adversário a gastar bala e entrega o espaço para o Rafael.',
+            failure: 'O primeiro tiro passa perto. Você tenta corrigir e o segundo não passa.',
+            choices: [
+              c('d2-06-b1', 'Jogar perto do time e trocar tiro junto.', 'd2-06', {
+                stat: 'trabalhoEquipe',
+                quality: 1,
+                risk: 'médio',
+                success: 'A troca sai igual, mas o Rafael limpa o resto. O round vira.',
+                failure: 'Vocês morrem no mesmo ângulo. O outro time nem precisa trocar de posição.',
+                gain: { stats: { trabalhoEquipe: 1, posicionamento: 0.5 }, relationships: { rafael: 1 } },
+              }),
+              c('d2-06-b2', 'Tentar um flanco sozinho para pegar alguém desprevenido.', 'd2-06', {
+                stat: 'movimentacao',
+                quality: 0,
+                risk: 'alto',
+                success: 'O flanco funciona. Você pega um jogador e abre o mapa.',
+                failure: 'O flanco é previsível. Você encontra dois jogadores esperando.',
+                gain: { stats: { movimentacao: 1, leitura: 0.4 } },
+              }),
+            ],
+          },
+          {
+            id: 'r3',
+            filler: 0,
+            context: 'Último round do ataque · o time precisa plantar para virar o lado com vantagem.',
+            success: 'Você segura o ângulo mais próximo do bomb, deixa o time plantar e só então se move. O round fecha.',
+            failure: 'Você se move antes da hora. O adversário lê o som e entra no site no tempo certo.',
+            choices: [
+              c('d2-06-c1', 'Cobrir o plant de perto, mesmo sabendo que vai morrer primeiro.', 'd2-06', {
+                stat: 'posicionamento',
+                quality: 1,
+                risk: 'médio',
+                success: 'Você morre, mas o bomb está plantado e o time segura a retomada.',
+                failure: 'Você morre sem troca e o bomb fica exposto. O time não consegue plantar.',
+                gain: { stats: { posicionamento: 1.2, trabalhoEquipe: 0.5 } },
+              }),
+              c('d2-06-c2', 'Pedir que o time plante e recuar para o retake.', 'd2-06', {
+                stat: 'leitura',
+                quality: 0,
+                risk: 'baixo',
+                success: 'O time planta e vocês seguram de longe. O outro time não tem tempo.',
+                failure: 'O plant atrasa. O outro time chega junto e a troca vira moeda.',
+                gain: { stats: { leitura: 0.8, comunicacao: 0.5 } },
+              }),
+              c('d2-06-c3', 'Tentar matar o último adversário antes do plant para abrir espaço.', 'd2-06', {
+                stat: 'mira',
+                quality: -1,
+                risk: 'alto',
+                success: 'O tiro entra. O site fica livre e o plant acontece sem pressão.',
+                failure: 'O tiro não entra. O time perde o único jogador que estava segurando o ângulo.',
+                gain: { stats: { mira: 0.8 } },
+              }),
+            ],
+          },
+        ],
+        next: 'd2-07',
+      },
+    }),
+
+    s({
+      id: 'd2-07',
+      title: 'O placar não explica tudo',
+      location: 'Lan house Nova Era · sala de treino',
+      time: '15:36',
+      background: { kind: 'lanhouse', variant: 'tarde', accent: '#f2b544' },
+      lines: [
+        n('O placar final fica na tela até alguém fechar o jogo. Caio espera todo mundo tirar o fone antes de falar.'),
+        d('caio', 'Antes de qualquer coisa: quem perdeu o round 6?'),
+        n('Ninguém responde. O ar-condicionado faz mais barulho do que a sala.'),
+        d('caio', 'A resposta é “o time”. Sempre é o time. Mas dentro do time, alguém tomou a decisão que abriu o buraco.'),
+        n('Rafael olha para Davi. Pedro olha para a mesa. João continua olhando o monitor desligado.'),
+        t('Se eu falar agora, posso perder o grupo. Se eu não falar, perco a chance de aprender.'),
+      ],
+      choices: [
+        c('d2-07-a', 'Assumir a decisão ruim e explicar o que faria diferente.', 'd2-08', {
+          advance: 12,
+          effects: ['d2:responsavel'],
+          changes: { stats: { leitura: 1, comunicacao: 1 }, relationships: { caio: 3, rafael: 1 } },
+          feedback: 'Caio não elogia. Só pergunta: “E se o time não tivesse te acompanhado?” Você pensa antes de responder.',
+        }),
+        c('d2-07-b', 'Apontar que o Rafael entrou atrasado e deixou você sozinho.', 'd2-08', {
+          advance: 10,
+          effects: ['d2:culpou'],
+          changes: { relationships: { rafael: -3, caio: -1 }, stats: { comunicacao: -0.5 } },
+          feedback: 'Rafael levanta a mão. “Eu entrei atrasado porque você pediu para esperar.” A sala fica menor.',
+        }),
+        c('d2-07-c', 'Perguntar a Caio o que ele teria feito naquela situação.', 'd2-08', {
+          advance: 11,
+          effects: ['d2:perguntou'],
+          changes: { stats: { conhecimento: 1, leitura: 0.5 }, relationships: { caio: 2 } },
+          feedback: 'Caio senta. Pela primeira vez, a conversa parece uma aula e não um julgamento.',
+        }),
+      ],
+    }),
+
+    s({
+      id: 'd2-08',
+      title: 'A casa às cinco',
+      location: 'Cozinha de casa',
+      time: '17:08',
+      background: { kind: 'cozinha', variant: 'tarde', accent: '#f7a072' },
+      lines: [
+        n('A casa está silenciosa do jeito que fica quando sua mãe ainda não chegou. Na pia, a louça do café. Na mesa, o bilhete de sempre.'),
+        n('No celular, o grupo do trabalho de Português tem três mensagens não lidas. Bia mandou os tópicos. Lucas mandou um áudio de quarenta segundos que começa com “cara”.'),
+        t('Tenho duas horas antes da call. Duas horas e três coisas para fazer.'),
+        n('A cadeira do computador está virada para a janela. O boné pendurado nela parece esperar uma decisão.'),
+      ],
+      choices: [
+        c('d2-08-a', 'Lavar a louça, organizar a cozinha e deixar o jantar adiantado.', 'd2-09', {
+          advance: 46,
+          effects: ['casa:ajudou'],
+          changes: { energy: -4, relationships: { mae: 3 } },
+          feedback: 'Quando sua mãe chega, a cozinha está limpa. Ela para na porta por um segundo, como se tivesse entrado na casa errada.',
+        }),
+        c('d2-08-b', 'Treinar mira por quarenta minutos antes de qualquer outra coisa.', 'd2-09', {
+          advance: 40,
+          effects: ['d2:treinou'],
+          changes: { stats: { mira: 1.5, movimentacao: 0.5 }, energy: -6 },
+          feedback: 'Você termina com o pulso quente e a sensação de que melhorou. Não sabe se melhorou de verdade.',
+        }),
+        c('d2-08-c', 'Adiantar o trabalho de Português e mandar para Bia.', 'd2-09', {
+          advance: 55,
+          effects: ['d2:estudou'],
+          changes: { stats: { conhecimento: 1.5, trabalhoEquipe: 0.5 }, relationships: { bia: 2 }, energy: -3 },
+          feedback: 'Bia responde com um “ok” seco. Depois manda outro: “ficou bom”. É o elogio mais longo que você já recebeu dela.',
+        }),
+      ],
+    }),
+
+    s({
+      id: 'd2-09',
+      title: 'O grupo às nove',
+      location: 'Quarto de Davi · noite',
+      time: '21:04',
+      background: { kind: 'discord', variant: 'noite', accent: '#8b7cf6' },
+      lines: [
+        n('A call tem cinco pessoas e um silêncio que ninguém quer quebrar. Rafael compartilha a tela com o clipe do round 6.'),
+        d('rafael', 'Olha isso. Eu falei que ia entrar. Ele entrou antes.'),
+        d('pedro', 'Você falou depois do barulho do flash.'),
+        d('rafael', 'Falei antes.'),
+        n('A discussão começa a girar sem sair do lugar. Caio está no canal, mas não fala. Está esperando.'),
+        t('Se eu ficar quieto, eles resolvem. Ou não.'),
+      ],
+      choices: [
+        c('d2-09-a', 'Pedir para ver o clipe de novo e apontar o tempo exato da call.', 'd2-09a', {
+          advance: 6,
+          effects: ['d2:mediou'],
+          changes: { stats: { comunicacao: 1.5, leitura: 0.5 }, relationships: { rafael: 2, pedro: 2, caio: 2 } },
+          feedback: 'Você pausa o vídeo no segundo certo. Rafael fica quieto. “Tá. Eu atrasei.” A call respira.',
+        }),
+        c('d2-09-b', 'Responder com ironia para aliviar o clima.', 'd2-09a', {
+          advance: 5,
+          effects: ['d2:ironia'],
+          changes: { stats: { comunicacao: -0.5 }, relationships: { rafael: -2, pedro: 1 } },
+          feedback: 'Pedro ri. Rafael não. A piada vira mais uma coisa para ele carregar.',
+        }),
+        c('d2-09-c', 'Chamar Caio no privado e deixar o grupo resolver sozinho.', 'd2-09a', {
+          advance: 8,
+          effects: ['d2:privado'],
+          changes: { stats: { leitura: 0.5 }, relationships: { caio: 2, rafael: -1 } },
+          feedback: 'Caio responde: “Você viu o problema. Por que não falou?” Você não tem uma boa resposta.',
+        }),
+      ],
+    }),
+
+    s({
+      id: 'd2-09a',
+      title: 'Depois da call',
+      location: 'Quarto de Davi · noite',
+      time: '22:02',
+      background: { kind: 'quarto', variant: 'noite', accent: '#19c2b8' },
+      lines: [
+        n('A call termina sem um “boa noite” coletivo. Cada um sai do canal no seu tempo. O ícone de Caio fica verde por mais um minuto.'),
+        n('No caderno, Davi escreve três linhas: “esperar o flash”, “não entrar sem info”, “falar antes do round, não depois”.'),
+        d('mae', 'Amanhã eu saio cedo. Deixei seu lanche na geladeira.'),
+        d('player', 'Mãe.'),
+        d('mae', 'Hm?'),
+        d('player', 'Nada. Boa noite.'),
+        n('Ela demora na porta. Talvez espere outra coisa. Depois vai.'),
+      ],
+      next: 'd2-10',
+    }),
+
+    s({
+      id: 'd2-10',
+      title: 'O segundo dia',
+      location: 'Quarto de Davi · noite',
+      time: '22:20',
+      background: { kind: 'quarto', variant: 'noite', accent: '#19c2b8' },
+      lines: [
+        n('Antes de dormir, Davi abre o grupo de treino. Caio fixou uma mensagem: “Amanhã, 14h. Mecânica e rotina. Quem chegar atrasado aquece duas vezes.”'),
+        n('Ao lado do monitor, o boné espera. Amanhã tem escola, tem trabalho, tem treino. E tem a sensação estranha de que o jogo começou a ocupar mais espaço do que o quarto.'),
+        t('Duelista.'),
+        t('Agora eu preciso descobrir o que isso significa quando o time não está olhando.'),
+      ],
+    }),
+  ],
+  ending: {
+    eyebrow: 'Fim do dia 02',
+    title: 'Um lugar no mapa',
+    text: 'Davi ainda não é bom. Mas já tem uma função, um time e um lugar onde a derrota pode virar conversa em vez de vergonha.',
+    notes: [
+      {
+        when: { flags: ['match:scrim-costa-01:win'] },
+        text: 'A primeira scrim terminou em vitória. Caio anotou que o time venceu apesar de duas decisões ruins — e isso também conta.',
+      },
+      {
+        when: { flags: ['match:scrim-costa-01:loss'] },
+        text: 'A primeira scrim terminou em derrota. Ninguém foi embora mais cedo. Caio disse que isso era o mais importante.',
+      },
+      {
+        when: { flags: ['entrada:equipe'] },
+        text: 'Você escolheu esperar o setup do Pedro. A primeira entrada não foi sua; foi do time.',
+      },
+      {
+        when: { flags: ['entrada:solo'] },
+        text: 'Você escolheu entrar primeiro. Funcionou algumas vezes. Nas outras, o time ficou sem saber o que fazer com o espaço.',
+      },
+      {
+        when: { flags: ['d2:fome'] },
+        text: 'Você economizou o almoço. A fome não aparece no placar, mas aparece na mão.',
+      },
+      {
+        when: { flags: ['d2:projeto_incompleto'] },
+        text: 'Bia entregou o trabalho com o seu nome na capa. Não mencionou a parte que faltava. Ainda.',
+      },
+      {
+        when: { flags: ['role:duelista'] },
+        text: 'Duelista. Não é uma promoção. É uma responsabilidade que começa antes do primeiro tiro.',
+      },
+    ],
+    next: 'day-03',
+  },
+};
+
+export default day02;
