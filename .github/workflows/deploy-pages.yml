@@ -1,4 +1,4 @@
-name: Deploy LIFE: YOUR STORY to GitHub Pages
+name: "Deploy LIFE: YOUR STORY to GitHub Pages"
 
 on:
   push:
