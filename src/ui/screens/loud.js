@@ -7,6 +7,8 @@ import {
   LOUD_STAT_IDS,
   LOUD_STAT_LABELS,
   applyLoudChoice,
+  applyTrainingExecution,
+  choiceFocusStat,
   completeLoudDay,
   createMatchProgress,
   formatClock,
@@ -19,11 +21,19 @@ import {
   visibleLoudChoices,
   visibleLoudLines,
 } from '../../services/loud-engine.js';
+import {
+  LOUD_MINIGAME_LABELS,
+  minigameExecutionQuality,
+  minigameGradeLabel,
+  minigameSpec,
+} from '../../services/loud-minigames.js';
 import { getLoudJourney } from '../../store/loud-journey.js';
 import { getLoudRun, saveLoudRun, startLoudRun } from '../../store/loud-store.js';
 import { getSettings, textSpeedMs } from '../../store/settings-store.js';
 import { clamp, escapeHtml } from '../../utils/dom.js';
 import { loudSceneBlock } from '../art/loud-scene.js';
+import { loudFullBodyMarkup } from '../components/loud-fullbody.js';
+import { mountLoudMinigame } from '../components/loud-minigame.js';
 import { loudPortraitMarkup } from '../components/loud-portrait.js';
 import { icon } from '../components/icons.js';
 import { mountTypewriter } from '../components/typewriter.js';
@@ -148,6 +158,20 @@ function consequenceChips(before, after) {
   }
 
   return chips;
+}
+
+function choiceNote(choice) {
+  if (typeof choice?.detail === 'string' && choice.detail.trim()) return choice.detail.trim();
+  if (choice?.minigame) {
+    const focusStat = choiceFocusStat(choice);
+    const focus = focusStat ? ` · foco em ${LOUD_STAT_LABELS[focusStat]}` : '';
+    return `Treino de ${LOUD_MINIGAME_LABELS[choice.minigame] ?? 'habilidade'}${focus}`;
+  }
+  if (choice?.risk) return `Risco ${choice.risk} · o resultado não é garantido`;
+  const stat = Object.keys(choice?.changes?.stats ?? {}).find((id) => LOUD_STAT_LABELS[id]);
+  if (stat) return `Foco em ${LOUD_STAT_LABELS[stat]} · sem resultado garantido`;
+  if (Number(choice?.advance) > 0) return `${choice.advance} min · escolha com consequência`;
+  return 'Escolha de Davi · sem resultado garantido';
 }
 
 function statBars(stats, { compact = false } = {}) {
@@ -289,8 +313,11 @@ export async function loudScreen() {
           <span class="loud__progress"><span data-progress></span></span>
         </div>
 
-        <div class="loud__stage">
-          <aside class="loud__portrait" data-portrait aria-live="off"></aside>
+        <div class="loud__stage" data-stage>
+          <div class="loud__scene" aria-hidden="true">
+            <div class="loud__scene-art" data-scene-art></div>
+            <div class="loud__cast" data-cast></div>
+          </div>
 
           <section class="loud__panel" data-panel aria-label="Narrativa">
             <div class="loud__scene-head">
@@ -359,7 +386,9 @@ export async function loudScreen() {
   const progressEl = element.querySelector('[data-progress]');
   const progressLabel = element.querySelector('[data-progress-label]');
   const progressPercent = element.querySelector('[data-progress-percent]');
-  const portraitEl = element.querySelector('[data-portrait]');
+  const castEl = element.querySelector('[data-cast]');
+  const sceneArtEl = element.querySelector('[data-scene-art]');
+  const stageEl = element.querySelector('[data-stage]');
   const panel = element.querySelector('[data-panel]');
   const locationEl = element.querySelector('[data-location]');
   const timeEl = element.querySelector('[data-time]');
@@ -391,6 +420,7 @@ export async function loudScreen() {
     typed: false,
     busy: false,
     typewriter: null,
+    minigameCleanup: null,
   };
 
   let focusTimer = null;
@@ -469,70 +499,97 @@ export async function loudScreen() {
     const background = scene.background ?? {};
     const accent = background.accent ?? character.accentValue ?? '#19c2b8';
     loudEl.style.setProperty('--loud-accent', accent);
-    backdrop.innerHTML = loudSceneBlock({
+    const options = {
       kind: background.kind ?? 'quarto',
       variant: background.variant ?? 'manha',
       seed: background.seed ?? ((scene.at ?? 0) % 97) + 3,
       accent,
-      idPrefix: `loud-${scene.id}`,
       veil: 'bottom',
       className: 'loud-scene--reader',
+    };
+    backdrop.innerHTML = loudSceneBlock({
+      ...options,
+      idPrefix: `loud-bg-${scene.id}`,
     });
+    if (sceneArtEl) {
+      sceneArtEl.innerHTML = loudSceneBlock({
+        ...options,
+        idPrefix: `loud-stage-${scene.id}`,
+        veil: 'none',
+        className: 'loud-scene--reader loud-scene--stage',
+      });
+    }
   }
 
-  function personMarkup(person, { name, accent, deep, clothingId } = {}) {
-    return loudPortraitMarkup({
+  function figureMarkup(person, { name, accent, deep, clothingId, pose, active, flip } = {}) {
+    return loudFullBodyMarkup({
       name,
       look: person?.look ?? {},
       accent,
       deep,
       clothingId,
-      caption: true,
-      className: 'loud-portrait--stage',
+      pose,
+      active,
+      flip,
+      className: 'loud-figure--cast',
     });
   }
 
-  function renderPortrait(line) {
-    if (!line || line.type === 'narration' || line.type === 'thought') {
-      portraitEl.innerHTML = personMarkup(
-        findLoudCharacter('player'),
-        {
-          name: character.name,
-          accent: character.accentValue ?? '#19c2b8',
-          deep: character.accentDeep ?? '#0b4f4a',
-          clothingId: character.clothingId,
-        },
-      );
-      return;
-    }
+  function daviFigure(pose = 'idle', active = false, flip = false) {
+    return figureMarkup(findLoudCharacter('player'), {
+      name: character.name,
+      accent: character.accentValue ?? '#19c2b8',
+      deep: character.accentDeep ?? '#0b4f4a',
+      clothingId: character.clothingId,
+      pose,
+      active,
+      flip,
+    });
+  }
 
-    if (line.speaker === 'player' || !line.speaker) {
-      portraitEl.innerHTML = personMarkup(findLoudCharacter('player'), {
-        name: character.name,
-        accent: character.accentValue ?? '#19c2b8',
-        deep: character.accentDeep ?? '#0b4f4a',
-        clothingId: character.clothingId,
-      });
+  function cameraFor(line) {
+    if (!line || line.type === 'narration') return 'wide';
+    if (line.type === 'thought') return 'close';
+    return 'medium';
+  }
+
+  function renderCast(line, { choiceMode = false } = {}) {
+    if (!castEl) return;
+    loudEl.dataset.camera = cameraFor(line);
+
+    if (
+      !line ||
+      line.type === 'narration' ||
+      line.type === 'thought' ||
+      line.speaker === 'player' ||
+      !line.speaker
+    ) {
+      castEl.className = 'loud__cast is-solo';
+      const pose = choiceMode ? 'guard' : line?.type === 'dialogue' ? 'talk' : 'idle';
+      castEl.innerHTML = daviFigure(pose, true);
       return;
     }
 
     const person = findLoudCharacter(line.speaker);
     if (!person) {
-      portraitEl.innerHTML = personMarkup(findLoudCharacter('player'), {
-        name: character.name,
-        accent: character.accentValue ?? '#19c2b8',
-        deep: character.accentDeep ?? '#0b4f4a',
-        clothingId: character.clothingId,
-      });
+      castEl.className = 'loud__cast is-solo';
+      castEl.innerHTML = daviFigure('idle', true);
       return;
     }
 
-    portraitEl.innerHTML = personMarkup(person, {
-      name: person.name,
-      accent: person.accent,
-      deep: person.deep,
-      clothingId: person.id === 'player' ? character.clothingId : 'moletom',
-    });
+    const speakerPose = line.type === 'message' ? 'phone' : 'talk';
+    castEl.className = 'loud__cast is-duo';
+    castEl.innerHTML = `
+      ${figureMarkup(person, {
+        name: person.name,
+        accent: person.accent,
+        deep: person.deep,
+        clothingId: 'moletom',
+        pose: speakerPose,
+        active: true,
+      })}
+      ${daviFigure('idle', false, true)}
+    `;
   }
 
   function speakerFor(line) {
@@ -571,7 +628,7 @@ export async function loudScreen() {
     }`;
     textEl.className = `loud__text loud__text--${speaker.type}`;
 
-    renderPortrait(line);
+    renderCast(line);
 
     feedbackEl.hidden = true;
     feedbackEl.innerHTML = '';
@@ -582,6 +639,7 @@ export async function loudScreen() {
     nextButton.classList.remove('is-ready');
     state.mode = 'scene';
     state.typed = false;
+    if (stageEl) stageEl.dataset.mode = 'scene';
 
     counterEl.textContent = `${pad(state.lineIndex + 1)} / ${pad(state.lines.length)}`;
 
@@ -640,16 +698,21 @@ export async function loudScreen() {
 
   function renderChoices(choices) {
     state.mode = 'choice';
+    if (stageEl) stageEl.dataset.mode = 'choice';
+    renderCast({ type: 'thought', speaker: 'player' }, { choiceMode: true });
     choicesEl.hidden = false;
     choicesEl.innerHTML = `
       <p class="loud__prompt">${icon('spark')} O que você faz?</p>
-      <div class="loud__choice-list">
+      <div class="loud__choice-list" data-choice-count="${choices.length}">
         ${choices
           .map(
             (choice, index) => `
             <button class="loud-choice" type="button" data-choice="${escapeHtml(choice.id)}">
               <span class="loud-choice__index">${pad(index + 1)}</span>
-              <span class="loud-choice__text">${escapeHtml(choice.text)}</span>
+              <span class="loud-choice__copy">
+                <span class="loud-choice__text">${escapeHtml(choice.text)}</span>
+                <span class="loud-choice__note">${escapeHtml(choiceNote(choice))}</span>
+              </span>
               <span class="loud-choice__arrow">${icon('arrowRight')}</span>
             </button>`,
           )
@@ -674,30 +737,119 @@ export async function loudScreen() {
     }
   }
 
-  function selectChoice(choice) {
-    if (state.busy) return;
-    state.busy = true;
-    const before = run;
-    const result = applyLoudChoice(run, choice, state.scene?.id ?? run.sceneId);
+  function seedFrom(...parts) {
+    let hash = 2166136261;
+    for (const part of parts) {
+      for (const character of String(part ?? '')) {
+        hash ^= character.charCodeAt(0);
+        hash = Math.imul(hash, 16777619);
+      }
+      hash = Math.imul(hash ^ 0x9e3779b9, 16777619);
+    }
+    return (hash >>> 0) || 1;
+  }
+
+  function trainingPending(scene, choice) {
+    return {
+      source: 'training',
+      type: choice.minigame,
+      sceneId: scene?.id ?? run.sceneId ?? '',
+      choiceId: choice.id,
+      roundIndex: 0,
+      specSeed: seedFrom(run.seed, scene?.id, choice.id, run.clock),
+      difficulty: clamp(0.44 + (run.day - 1) * 0.035, 0, 1),
+    };
+  }
+
+  function matchPending(scene, round, choice) {
+    return {
+      source: 'match',
+      type: round.minigame,
+      sceneId: scene.id,
+      choiceId: choice.id,
+      roundIndex: run.match?.roundIndex ?? 0,
+      specSeed: seedFrom(
+        run.seed,
+        scene.match?.id,
+        round.id,
+        choice.id,
+        run.match?.roundIndex,
+        run.match?.us,
+        run.match?.them,
+      ),
+      difficulty: clamp(
+        Number(round.minigameDifficulty ?? scene.match?.difficulty ?? 0.5),
+        0,
+        1,
+      ),
+    };
+  }
+
+  function launchMinigame(pending, onComplete) {
+    if (!pending) return;
+    const spec = minigameSpec(pending.type, {
+      stats: run.stats,
+      difficulty: pending.difficulty,
+      seed: pending.specSeed,
+    });
+    state.mode = 'minigame';
+    showOverlay(
+      `<div class="loud-game-host" data-minigame-host></div>`,
+      'minigame',
+    );
+    const host = overlayInner.querySelector('[data-minigame-host]');
+    state.minigameCleanup = mountLoudMinigame(host, {
+      spec,
+      reducedMotion: settings.reducedMotion,
+      actorName: character.name,
+      onComplete: (result) => {
+        state.minigameCleanup?.();
+        state.minigameCleanup = null;
+        onComplete?.(result, spec);
+      },
+    });
+  }
+
+  function finishTrainingMinigame(scene, choice, before, feedbackText, execution) {
+    const withQuality = {
+      ...execution,
+      quality: minigameExecutionQuality(execution),
+    };
+    const applied = applyTrainingExecution(run, choice, withQuality, scene?.id ?? run.sceneId);
     run = {
-      ...result.state,
+      ...applied.state,
       sceneId: choice.next,
       lineIndex: 0,
+      pendingMinigame: null,
     };
     persist();
+    hideOverlay();
+    showChoiceFeedback(before, choice, applied.feedback || feedbackText, withQuality);
+  }
 
-    const chips = consequenceChips(before, run);
+  function showChoiceFeedback(before, choice, feedbackText, execution = null) {
+    const chips = before ? consequenceChips(before, run) : [];
     state.mode = 'feedback';
+    if (stageEl) stageEl.dataset.mode = 'feedback';
     choicesEl.hidden = true;
     choicesEl.innerHTML = '';
     hintEl.hidden = true;
     nextButton.hidden = true;
 
+    const executionMarkup = execution
+      ? `<div class="loud-feedback__exec">
+          <span>Execução · ${escapeHtml(LOUD_MINIGAME_LABELS[execution.type] ?? 'Treino')}</span>
+          <strong>${Number(execution.grade) || 0}/100</strong>
+          <small>${escapeHtml(minigameGradeLabel(execution))} · a decisão foi avaliada separado</small>
+        </div>`
+      : '';
+
     feedbackEl.hidden = false;
     feedbackEl.innerHTML = `
       <div class="loud-feedback">
         <p class="loud-feedback__eyebrow">${icon('check')} Consequência</p>
-        <p class="loud-feedback__text">${escapeHtml(result.feedback || 'A escolha foi feita. O dia continua.')}</p>
+        <p class="loud-feedback__text">${escapeHtml(feedbackText || 'A escolha foi feita. O dia continua.')}</p>
+        ${executionMarkup}
         ${chipMarkup(chips)}
         <button class="loud-feedback__continue" type="button" data-feedback-continue>
           Continuar ${icon('arrowRight')}
@@ -717,7 +869,46 @@ export async function loudScreen() {
     );
   }
 
+  function selectChoice(choice) {
+    if (state.busy) return;
+    state.busy = true;
+    const scene = state.scene;
+    const before = run;
+    const result = applyLoudChoice(run, choice, scene?.id ?? run.sceneId);
+    run = { ...result.state };
+
+    if (choice.minigame) {
+      const recordId = `training:${scene?.id ?? run.sceneId}:${choice.id}`;
+      const alreadyDone = (run.minigames ?? []).some((entry) => entry.id === recordId);
+      if (!alreadyDone) {
+        const pending = trainingPending(scene, choice);
+        run = {
+          ...run,
+          sceneId: scene?.id ?? run.sceneId,
+          lineIndex: state.lineIndex,
+          pendingMinigame: pending,
+        };
+        persist();
+        launchMinigame(pending, (execution) =>
+          finishTrainingMinigame(scene, choice, before, result.feedback, execution),
+        );
+        return;
+      }
+    }
+
+    run = {
+      ...run,
+      sceneId: choice.next,
+      lineIndex: 0,
+      pendingMinigame: null,
+    };
+    persist();
+    showChoiceFeedback(before, choice, result.feedback);
+  }
+
   function showOverlay(innerHTML, variant = '') {
+    state.minigameCleanup?.();
+    state.minigameCleanup = null;
     overlayInner.innerHTML = innerHTML;
     overlay.hidden = false;
     overlay.className = `loud__overlay loud__overlay--${variant || 'default'}`;
@@ -726,6 +917,8 @@ export async function loudScreen() {
   }
 
   function hideOverlay() {
+    state.minigameCleanup?.();
+    state.minigameCleanup = null;
     overlay.classList.remove('is-open');
     overlay.hidden = true;
     overlayInner.innerHTML = '';
@@ -743,9 +936,26 @@ export async function loudScreen() {
     state.mode = 'match';
     if (run.match.status === 'complete') {
       renderMatchResult(scene);
-    } else {
-      renderMatch(scene);
+      return;
     }
+
+    if (run.match.pending) {
+      const pending = run.match.pending;
+      const round = match.rounds?.[pending.roundIndex];
+      const choice =
+        round?.choices?.find((item) => item.id === pending.choiceId) ?? round?.choices?.[0];
+      if (round && choice) {
+        state.busy = true;
+        launchMinigame(pending, (execution) =>
+          finishMatchMinigame(scene, choice, execution),
+        );
+        return;
+      }
+      run = { ...run, match: { ...run.match, pending: null } };
+      persist();
+    }
+
+    renderMatch(scene);
   }
 
   function matchHeaderMarkup(match) {
@@ -815,6 +1025,13 @@ export async function loudScreen() {
                         ? `<span class="loud-match__risk loud-match__risk--${escapeHtml(choice.risk)}">Risco ${escapeHtml(choice.risk)}</span>`
                         : ''
                     }
+                    ${
+                      round.minigame
+                        ? `<span class="loud-match__choice-mini">Execução: ${escapeHtml(
+                            LOUD_MINIGAME_LABELS[round.minigame] ?? 'treino',
+                          )}</span>`
+                        : ''
+                    }
                   </button>`;
                 })
                 .join('')}
@@ -828,7 +1045,7 @@ export async function loudScreen() {
             ${logMarkup(progress.log.slice(-5))}
           </aside>
         </div>
-        <p class="loud-match__foot">A partida termina quando um dos times chega a ${target} rounds. Cada decisão muda o placar — e o que Davi aprende.</p>
+        <p class="loud-match__foot">A partida termina quando um dos times chega a ${target} rounds. Decisão e execução contam separado: falhar na execução não encerra a partida.</p>
       </div>`,
       'match',
     );
@@ -856,16 +1073,31 @@ export async function loudScreen() {
     }
   }
 
-  function selectMatchChoice(scene, choice) {
-    if (state.busy) return;
-    state.busy = true;
+  function finishMatchMinigame(scene, choice, execution) {
+    resolveMatchChoice(scene, choice, {
+      ...execution,
+      quality: minigameExecutionQuality(execution),
+    });
+  }
+
+  function resolveMatchChoice(scene, choice, execution = null) {
     const before = run;
     const beforeLog = run.match.log.length;
-    const result = resolveMatchDecision(run, scene.match, run.match, choice);
+    const result = resolveMatchDecision(
+      run,
+      scene.match,
+      { ...run.match, pending: null },
+      choice,
+      execution,
+    );
     run = { ...result.state, match: result.progress };
     if (result.matchOver) ensureMatchFlag(scene, result.progress.result);
     persist();
+    if (!overlay.hidden) hideOverlay();
+    showMatchOutcome(scene, choice, result, before, beforeLog, execution);
+  }
 
+  function showMatchOutcome(scene, choice, result, before, beforeLog, execution = null) {
     const fresh = run.match.log.slice(beforeLog);
     const entries = fresh.length ? fresh : run.match.log.slice(-1);
     const outcome = result.outcome;
@@ -874,6 +1106,18 @@ export async function loudScreen() {
     const chips = consequenceChips(before, run);
     const resultLabel =
       run.match.result === 'win' ? 'Vitória' : run.match.result === 'loss' ? 'Derrota' : '';
+    const executionMarkup = execution
+      ? `<div class="loud-match__execution">
+          <span>Execução · ${escapeHtml(LOUD_MINIGAME_LABELS[execution.type] ?? 'Treino')}</span>
+          <strong>${Number(execution.grade) || 0}/100</strong>
+          <small>${escapeHtml(minigameGradeLabel(execution))}</small>
+          <p>${escapeHtml(
+            execution.success
+              ? 'A execução sustentou a decisão. Os dois pesos entraram no round.'
+              : 'A execução falhou, mas a partida continua. A decisão foi avaliada separadamente.',
+          )}</p>
+        </div>`
+      : '';
 
     showOverlay(
       `<div class="loud-match loud-match--outcome ${over ? 'is-complete' : ''}">
@@ -884,6 +1128,7 @@ export async function loudScreen() {
           <h3>${escapeHtml(outcome?.text ?? (over ? (run.match.result === 'win' ? 'A equipe fechou a partida.' : 'A equipe perdeu a partida.') : 'O round terminou.'))}</h3>
           <p>${escapeHtml(choice.text)}</p>
         </div>
+        ${executionMarkup}
         ${entries.length ? `<div class="loud-match__rounds"><h3>O que mudou no placar</h3>${logMarkup(entries)}</div>` : ''}
         ${chips.length ? `<div class="loud-match__gains"><h3>O que ficou com Davi</h3>${chipMarkup(chips)}</div>` : ''}
         ${
@@ -919,10 +1164,36 @@ export async function loudScreen() {
     });
   }
 
+  function selectMatchChoice(scene, choice) {
+    if (state.busy) return;
+    const round = scene.match.rounds?.[run.match?.roundIndex];
+    if (!round) return;
+
+    if (round.minigame) {
+      const alreadyDone = (run.match.executions ?? []).some(
+        (entry) => entry.roundIndex === run.match.roundIndex && entry.choiceId === choice.id,
+      );
+      if (!alreadyDone) {
+        state.busy = true;
+        const pending = matchPending(scene, round, choice);
+        run = { ...run, match: { ...run.match, pending } };
+        persist();
+        launchMinigame(pending, (execution) =>
+          finishMatchMinigame(scene, choice, execution),
+        );
+        return;
+      }
+    }
+
+    state.busy = true;
+    resolveMatchChoice(scene, choice, null);
+  }
+
   function renderMatchResult(scene) {
     const match = scene.match;
     const progress = run.match;
     const result = progress.result ?? (progress.us > progress.them ? 'win' : 'loss');
+    const lastExecution = (progress.executions ?? []).at(-1) ?? null;
     ensureMatchFlag(scene, result);
     persist();
     state.mode = 'match';
@@ -938,6 +1209,15 @@ export async function loudScreen() {
             ? 'A equipe fechou a partida. O placar entra no caderno; as decisões também.'
             : 'A equipe não fechou a partida. O placar entra no caderno; as decisões também.'}</p>
         </div>
+        ${
+          lastExecution
+            ? `<div class="loud-match__execution">
+                <span>Última execução · ${escapeHtml(LOUD_MINIGAME_LABELS[lastExecution.type] ?? 'Treino')}</span>
+                <strong>${Number(lastExecution.grade) || 0}/100</strong>
+                <small>${escapeHtml(minigameGradeLabel(lastExecution))}</small>
+              </div>`
+            : ''
+        }
         ${logMarkup(progress.log.slice(-6))}
         <div class="loud-match__actions">
           <button class="loud-btn loud-btn--primary" type="button" data-match-continue>Continuar ${icon('arrowRight')}</button>
@@ -1316,6 +1596,24 @@ export async function loudScreen() {
 
   window.addEventListener('keydown', onKeyDown);
 
+  function syncStageGeometry() {
+    if (!stageEl?.isConnected || !panel?.isConnected) return;
+    const stageRect = stageEl.getBoundingClientRect();
+    const panelRect = panel.getBoundingClientRect();
+    if (stageRect.height <= 0 || panelRect.height <= 0) return;
+    const gap = Math.max(8, Math.round(stageRect.height * 0.018));
+    const bottom = Math.max(
+      0,
+      Math.min(stageRect.bottom - panelRect.top + gap, stageRect.height * 0.68),
+    );
+    stageEl.style.setProperty('--loud-cast-bottom', `${Math.round(bottom)}px`);
+  }
+
+  const stageObserver =
+    typeof ResizeObserver === 'function' ? new ResizeObserver(syncStageGeometry) : null;
+  stageObserver?.observe(stageEl);
+  stageObserver?.observe(panel);
+
   function boot() {
     if (run.finished) {
       showFinal(getLoudDay('day-05'));
@@ -1344,9 +1642,32 @@ export async function loudScreen() {
     renderScene(scene);
 
     if (scene.match && run.match) {
-      state.mode = 'match';
-      if (run.match.status === 'complete') renderMatchResult(scene);
-      else renderMatch(scene);
+      openMatch(scene);
+      return;
+    }
+
+    if (run.pendingMinigame) {
+      const pending = run.pendingMinigame;
+      if (pending.source === 'training') {
+        const choice = (scene.choices ?? []).find((item) => item.id === pending.choiceId);
+        const recordId = `training:${scene.id}:${pending.choiceId}`;
+        const alreadyDone = (run.minigames ?? []).some((entry) => entry.id === recordId);
+        if (choice?.minigame && !alreadyDone) {
+          state.busy = true;
+          launchMinigame(pending, (execution) =>
+            finishTrainingMinigame(scene, choice, null, choice.feedback, execution),
+          );
+          return;
+        }
+        if (choice?.next) {
+          run = { ...run, pendingMinigame: null, sceneId: choice.next, lineIndex: 0 };
+          persist();
+          goToScene(choice.next);
+          return;
+        }
+      }
+      run = { ...run, pendingMinigame: null };
+      persist();
     }
   }
 
@@ -1359,6 +1680,7 @@ export async function loudScreen() {
 
   syncHud();
   updateProgress();
+  syncStageGeometry();
 
   const initialTitle = state.scene
     ? `Dia ${pad(currentDay()?.number ?? run.day)} · ${state.scene.title ?? currentDay()?.title ?? ''}`
@@ -1371,6 +1693,9 @@ export async function loudScreen() {
     title: initialTitle,
     cleanup() {
       state.typewriter?.stop();
+      state.minigameCleanup?.();
+      state.minigameCleanup = null;
+      stageObserver?.disconnect();
       window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', onKeyDown);
     },

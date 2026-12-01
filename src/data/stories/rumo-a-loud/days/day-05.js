@@ -225,6 +225,7 @@ const day05 = {
           {
             id: 'r3',
             filler: 0,
+            minigame: 'habilidade',
             context: 'Último round · a call precisa ser curta, clara e verdadeira.',
             success: 'Você chama a jogada, o time confia e a execução acontece no tempo certo. O campeonato deixa de ser uma possibilidade.',
             failure: 'A jogada é lida. O time tenta corrigir no meio do round, mas cada um corrige para um lado diferente.',

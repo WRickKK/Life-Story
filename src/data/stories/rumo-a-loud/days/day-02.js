@@ -173,18 +173,21 @@ const day02 = {
       choices: [
         c('d2-05-a', 'Esperar o flash do Pedro e entrar atrás do time.', 'd2-06', {
           advance: 8,
+          minigame: 'habilidade',
           effects: ['entrada:equipe'],
           changes: { stats: { trabalhoEquipe: 1.5, posicionamento: 1 }, relationships: { pedro: 2, caio: 1 } },
           feedback: 'Pedro ensaia a contagem com você duas vezes. “Três, dois, um. Quando eu soltar, você já está andando.”',
         }),
         c('d2-05-b', 'Entrar primeiro e abrir espaço para o Rafael vir atrás.', 'd2-06', {
           advance: 8,
+          minigame: 'habilidade',
           effects: ['entrada:solo'],
           changes: { stats: { mira: 1.5, posicionamento: -0.5 }, relationships: { rafael: 1 } },
           feedback: 'Rafael aprova com a cabeça. Caio não diz nada, mas escreve alguma coisa no caderno.',
         }),
         c('d2-05-c', 'Jogar mais recuado e trocar tiro com quem aparecer.', 'd2-06', {
           advance: 8,
+          minigame: 'habilidade',
           effects: ['entrada:passivo'],
           changes: { stats: { leitura: 1, posicionamento: 0.5 } },
           feedback: '“Isso não é duelista”, Rafael diz. Caio responde por você: “É uma escolha. Vamos ver se funciona.”',
@@ -261,6 +264,7 @@ const day02 = {
           {
             id: 'r2',
             filler: 1,
+            minigame: 'aim',
             context: 'Round 4 · o dinheiro acabou. É round de pistola contra fuzil e o time precisa segurar o espaço.',
             success: 'Você usa a caixa como cobertura, força o adversário a gastar bala e entrega o espaço para o Rafael.',
             failure: 'O primeiro tiro passa perto. Você tenta corrigir e o segundo não passa.',

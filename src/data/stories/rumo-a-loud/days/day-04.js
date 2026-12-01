@@ -233,6 +233,7 @@ const day04 = {
           {
             id: 'r2',
             filler: 1,
+            minigame: 'leitura',
             context: 'Round 4 · o bomb está plantado no site B, mas o time está espalhado. Restam 25 segundos.',
             success: 'Você reúne o time pelo flanco, segura o ângulo e força o retake a acontecer no tempo certo.',
             failure: 'Você tenta segurar sozinho. O time chega em pedaços e o bomb fica sem cobertura.',

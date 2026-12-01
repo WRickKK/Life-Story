@@ -6,6 +6,11 @@
  * condições narrativas, consequências e a simulação das partidas.
  */
 
+import {
+  LOUD_MINIGAME_TYPES,
+  minigameExecutionQuality,
+} from './loud-minigames.js';
+
 export const LOUD_STORY_ID = 'rumo-a-loud';
 export const LOUD_VERSION = 1;
 export const LOUD_MAX_DAY = 5;
@@ -136,6 +141,38 @@ function sanitizeCharacter(value) {
   };
 }
 
+function sanitizePendingMinigame(value) {
+  if (!value || typeof value !== 'object') return null;
+  if (!LOUD_MINIGAME_TYPES.includes(value.type)) return null;
+  return {
+    source: value.source === 'match' ? 'match' : 'training',
+    type: value.type,
+    sceneId: typeof value.sceneId === 'string' ? value.sceneId : '',
+    choiceId: typeof value.choiceId === 'string' ? value.choiceId : '',
+    roundIndex: clamp(toInt(value.roundIndex, 0), 0, 99),
+    specSeed: Math.abs(toInt(value.specSeed, 1)) || 1,
+    difficulty: clamp(Number(value.difficulty) || 0.5, 0, 1),
+  };
+}
+
+function sanitizeMinigameResults(value) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((entry) => entry && typeof entry === 'object')
+    .slice(-40)
+    .map((entry) => ({
+      id: typeof entry.id === 'string' ? entry.id : '',
+      type: LOUD_MINIGAME_TYPES.includes(entry.type) ? entry.type : 'aim',
+      source: entry.source === 'match' ? 'match' : 'training',
+      sceneId: typeof entry.sceneId === 'string' ? entry.sceneId : '',
+      roundIndex: clamp(toInt(entry.roundIndex, 0), 0, 99),
+      grade: clamp(toInt(entry.grade, 0), 0, 100),
+      score: clamp(toTenth(entry.score, 0), 0, 1),
+      success: entry.success === true,
+      at: clamp(toInt(entry.at, 0), 0, 1439),
+    }));
+}
+
 function sanitizeMatchProgress(value) {
   if (!value || typeof value !== 'object') return null;
   if (typeof value.id !== 'string' || !value.id) return null;
@@ -160,6 +197,20 @@ function sanitizeMatchProgress(value) {
           }))
       : [],
     picks: uniqueStrings(value.picks),
+    pending: sanitizePendingMinigame(value.pending),
+    executions: Array.isArray(value.executions)
+      ? value.executions
+          .filter((entry) => entry && typeof entry === 'object')
+          .slice(-12)
+          .map((entry) => ({
+            roundIndex: clamp(toInt(entry.roundIndex, 0), 0, 99),
+            type: LOUD_MINIGAME_TYPES.includes(entry.type) ? entry.type : 'aim',
+            choiceId: typeof entry.choiceId === 'string' ? entry.choiceId : '',
+            grade: clamp(toInt(entry.grade, 0), 0, 100),
+            score: clamp(toTenth(entry.score, 0), 0, 1),
+            success: entry.success === true,
+          }))
+      : [],
   };
 }
 
@@ -187,6 +238,8 @@ export function createLoudState(character = {}, seedInput = Date.now()) {
     role: null,
     history: [],
     match: null,
+    minigames: [],
+    pendingMinigame: null,
     daysComplete: [],
     finished: false,
     character: sanitizeCharacter(character),
@@ -236,6 +289,8 @@ export function sanitizeLoudState(value) {
           }))
       : [],
     match: sanitizeMatchProgress(value.match),
+    minigames: sanitizeMinigameResults(value.minigames),
+    pendingMinigame: sanitizePendingMinigame(value.pendingMinigame),
     daysComplete: uniqueStrings(value.daysComplete).filter((id) => /^day-0[1-5]$/.test(id)),
     finished: value.finished === true,
     character: sanitizeCharacter(value.character),
@@ -359,6 +414,9 @@ function applyDelta(state, changes = {}) {
 export function applyLoudChoice(state, choice, sceneId = state.sceneId) {
   const feedback = typeof choice?.feedback === 'string' ? choice.feedback : '';
   if (!choice) return { state, feedback: '' };
+  if (choice.id && Array.isArray(state.choices) && state.choices.includes(choice.id)) {
+    return { state, feedback };
+  }
 
   let next = {
     ...state,
@@ -379,6 +437,95 @@ export function applyLoudChoice(state, choice, sceneId = state.sceneId) {
       text: typeof choice.text === 'string' ? choice.text : '',
     },
   ].slice(-80);
+
+  return { state: next, feedback };
+}
+
+/** Atributo que uma escolha mais reforça — usado para dar peso à execução. */
+export function choiceFocusStat(choice) {
+  const stats = choice?.changes?.stats ?? {};
+  let best = null;
+  let bestValue = 0;
+  for (const [id, delta] of Object.entries(stats)) {
+    if (!LOUD_STAT_IDS.includes(id)) continue;
+    const value = Number(delta);
+    if (Number.isFinite(value) && value > bestValue) {
+      best = id;
+      bestValue = value;
+    }
+  }
+  return best;
+}
+
+export function recordLoudMinigame(state, entry) {
+  if (!entry || !LOUD_MINIGAME_TYPES.includes(entry.type)) return state;
+  const record = {
+    id: typeof entry.id === 'string' ? entry.id : '',
+    type: entry.type,
+    source: entry.source === 'match' ? 'match' : 'training',
+    sceneId: typeof entry.sceneId === 'string' ? entry.sceneId : '',
+    roundIndex: clamp(toInt(entry.roundIndex, 0), 0, 99),
+    grade: clamp(toInt(entry.grade, 0), 0, 100),
+    score: clamp(toTenth(entry.score, 0), 0, 1),
+    success: entry.success === true,
+    at: clamp(toInt(entry.at, state.clock), 0, 1439),
+  };
+  const existing = record.id
+    ? (state.minigames ?? []).filter((item) => item.id !== record.id)
+    : (state.minigames ?? []);
+  return {
+    ...state,
+    minigames: [...existing, record].slice(-40),
+  };
+}
+
+export function findLoudMinigame(state, id) {
+  if (!id) return null;
+  return (state.minigames ?? []).find((entry) => entry.id === id) ?? null;
+}
+
+/**
+ * Aplica uma escolha de treino somando o peso da execução do minigame.
+ * A escolha e a execução são idempotentes: chamar de novo com o mesmo id não
+ * duplica atributos, relações nem registros salvos.
+ */
+export function applyTrainingExecution(state, choice, execution = null, sceneId = state.sceneId) {
+  let next = state;
+  let feedback = typeof choice?.feedback === 'string' ? choice.feedback : '';
+
+  if (choice && !(state.choices ?? []).includes(choice.id)) {
+    const result = applyLoudChoice(state, choice, sceneId);
+    next = result.state;
+    feedback = result.feedback || feedback;
+  }
+
+  if (!execution) return { state: next, feedback };
+
+  const recordId = `training:${sceneId}:${choice?.id ?? 'choice'}`;
+  if (findLoudMinigame(next, recordId)) return { state: next, feedback };
+
+  const focus = choiceFocusStat(choice);
+  const quality = clamp(
+    Number(execution.quality ?? minigameExecutionQuality(execution)),
+    -1,
+    1,
+  );
+  const bonus = quality >= 0.55 ? 0.7 : quality >= 0.1 ? 0.4 : quality <= -0.35 ? -0.2 : 0;
+
+  if (focus && bonus) next = applyDelta(next, { stats: { [focus]: bonus } });
+  if (quality >= 0.55) next = applyDelta(next, { relationships: { caio: 1 } });
+
+  next = recordLoudMinigame(next, {
+    id: recordId,
+    type: execution.type ?? 'aim',
+    source: 'training',
+    sceneId,
+    roundIndex: 0,
+    grade: execution.grade,
+    score: execution.score,
+    success: execution.success,
+    at: next.clock,
+  });
 
   return { state: next, feedback };
 }
@@ -420,6 +567,7 @@ export function startLoudDay(state, day) {
     lineIndex: 0,
     clock: clock === null ? state.clock : clock,
     match: null,
+    pendingMinigame: null,
   };
 }
 
@@ -462,6 +610,8 @@ export function createMatchProgress(match) {
     result: null,
     log: [],
     picks: [],
+    pending: null,
+    executions: [],
   };
 }
 
@@ -535,7 +685,7 @@ function runFillerRounds(state, match, progress, count, seedBase) {
   return current;
 }
 
-function applyMatchDelta(state, choice, won) {
+function applyMatchDelta(state, choice, won, executionQuality = 0) {
   const changes = {
     stats: { ...(choice?.gain?.stats ?? {}) },
     relationships: { ...(choice?.gain?.relationships ?? {}) },
@@ -544,7 +694,9 @@ function applyMatchDelta(state, choice, won) {
   const focus = typeof choice?.stat === 'string' ? choice.stat : null;
 
   if (focus && LOUD_STAT_IDS.includes(focus)) {
-    changes.stats[focus] = (changes.stats[focus] ?? 0) + (won ? 1 : 0.4);
+    const executionBonus = executionQuality > 0.25 ? 0.3 : 0;
+    changes.stats[focus] =
+      (changes.stats[focus] ?? 0) + (won ? 1 : 0.4) + executionBonus;
   }
   if (focus === 'comunicacao' || focus === 'trabalhoEquipe') {
     changes.stats.comunicacao = (changes.stats.comunicacao ?? 0) + (won ? 0.4 : 0.2);
@@ -553,10 +705,11 @@ function applyMatchDelta(state, choice, won) {
 }
 
 /**
- * Resolve uma decisão de round. Retorna o novo progresso, o estado atualizado
- * e o desfecho para exibição imediata.
+ * Resolve uma decisão de round. `execution` é opcional e representa o resultado
+ * de um minigame executado depois da decisão. Decisão e execução são avaliadas
+ * separadamente, mas ambas pesam no round.
  */
-export function resolveMatchDecision(state, match, progress, choice) {
+export function resolveMatchDecision(state, match, progress, choice, execution = null) {
   const target = toInt(match?.target, 7);
   if (!progress || progress.status === 'complete') {
     return { state, progress, outcome: null, matchOver: true };
@@ -571,6 +724,9 @@ export function resolveMatchDecision(state, match, progress, choice) {
     return { state, progress, outcome: null, matchOver: false };
   }
 
+  const executionQuality = execution
+    ? clamp(Number(execution.quality ?? minigameExecutionQuality(execution)), -1, 1)
+    : 0;
   const seedBase =
     (state.seed ?? 1) +
     hashText(match?.id) +
@@ -581,15 +737,58 @@ export function resolveMatchDecision(state, match, progress, choice) {
   let nextState = state;
 
   if (!isMatchOver(nextProgress, target)) {
-    const chance = roundWinChance(state, match, round, choice);
+    const chance = clamp(
+      roundWinChance(state, match, round, choice) + executionQuality * 0.16,
+      0.12,
+      0.9,
+    );
     const random = randomFor(seedBase + 999);
     const won = random() < chance;
     const text = won ? choice?.success ?? round.success : choice?.failure ?? round.failure;
-    nextProgress = addRound(nextProgress, match, 'key', won, text ?? (won ? 'A jogada deu certo.' : 'A jogada não deu certo.'));
+    nextProgress = addRound(
+      nextProgress,
+      match,
+      'key',
+      won,
+      text ?? (won ? 'A jogada deu certo.' : 'A jogada não deu certo.'),
+    );
     nextProgress = { ...nextProgress, roundIndex: nextProgress.roundIndex + 1 };
-    nextState = applyMatchDelta(state, choice, won);
-    nextProgress = { ...nextProgress, picks: uniqueStrings([...nextProgress.picks, choice?.id].filter(Boolean)) };
+    nextState = applyMatchDelta(state, choice, won, executionQuality);
+    nextProgress = {
+      ...nextProgress,
+      picks: uniqueStrings([...nextProgress.picks, choice?.id].filter(Boolean)),
+    };
+
+    if (execution) {
+      nextProgress = {
+        ...nextProgress,
+        executions: [
+          ...(nextProgress.executions ?? []),
+          {
+            roundIndex: progress.roundIndex,
+            type: execution.type ?? 'aim',
+            choiceId: choice?.id ?? '',
+            grade: clamp(toInt(execution.grade, 0), 0, 100),
+            score: clamp(toTenth(execution.score, 0), 0, 1),
+            success: execution.success === true,
+          },
+        ].slice(-12),
+      };
+      nextState = recordLoudMinigame(nextState, {
+        id: `match:${match?.id ?? 'match'}:${round.id ?? progress.roundIndex}`,
+        type: execution.type ?? 'aim',
+        source: 'match',
+        sceneId: match?.id ?? '',
+        roundIndex: progress.roundIndex,
+        grade: execution.grade,
+        score: execution.score,
+        success: execution.success,
+        at: nextState.clock,
+      });
+    }
   }
+
+  nextProgress = { ...nextProgress, pending: null };
 
   if (nextProgress.roundIndex >= (match.rounds?.length ?? 0) && !isMatchOver(nextProgress, target)) {
     nextProgress = runFillerRounds(nextState, match, nextProgress, 14, seedBase + 500);
@@ -687,6 +886,9 @@ export function validateLoudStory(days, { characterIds = [] } = {}) {
         for (const choice of scene.choices) {
           if (!choice?.id || typeof choice.id !== 'string') fail(`a cena "${scene.id}" tem escolha sem id.`);
           if (!choice.text) fail(`a cena "${scene.id}" tem escolha sem texto.`);
+          if (choice.minigame && !LOUD_MINIGAME_TYPES.includes(choice.minigame)) {
+            fail(`a escolha "${choice.id}" tem minigame desconhecido: ${choice.minigame}.`);
+          }
           if (!day.scenes.some((item) => item.id === choice.next)) {
             fail(`a escolha "${choice.id}" aponta para cena inexistente: ${choice.next}.`);
           }
@@ -701,6 +903,9 @@ export function validateLoudStory(days, { characterIds = [] } = {}) {
         for (const round of match.rounds) {
           if (!Array.isArray(round.choices) || round.choices.length < 2) {
             fail(`o round "${round.id ?? '?'}" da partida "${match.id}" precisa de decisões.`);
+          }
+          if (round.minigame && !LOUD_MINIGAME_TYPES.includes(round.minigame)) {
+            fail(`o round "${round.id ?? '?'}" tem minigame desconhecido: ${round.minigame}.`);
           }
         }
         if (!match.next || !day.scenes.some((item) => item.id === match.next)) {

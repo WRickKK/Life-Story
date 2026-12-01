@@ -172,18 +172,21 @@ const day03 = {
       choices: [
         c('d3-05-a', 'Treinar flicks curtos e parar antes de cansar.', 'd3-06', {
           advance: 46,
+          minigame: 'aim',
           effects: ['d3:treino_mira'],
           changes: { stats: { mira: 2, movimentacao: 0.5 }, energy: -7 },
           feedback: 'Você acerta os primeiros, erra os do meio e acerta os últimos. Caio anota a diferença entre o começo e o fim.',
         }),
         c('d3-05-b', 'Treinar counter-strafe e parada antes do tiro.', 'd3-06', {
           advance: 46,
+          minigame: 'reflex',
           effects: ['d3:treino_movimento'],
           changes: { stats: { movimentacao: 2, mira: 0.5 }, energy: -8 },
           feedback: 'O primeiro movimento parece errado. O décimo parece natural. Você para de pensar na tecla e começa a pensar no ângulo.',
         }),
         c('d3-05-c', 'Treinar pré-mira e posicionamento de crosshair nos cantos.', 'd3-06', {
           advance: 46,
+          minigame: 'leitura',
           effects: ['d3:treino_posicionamento'],
           changes: { stats: { posicionamento: 2, leitura: 0.5 }, energy: -5 },
           feedback: 'Você desenha o caminho do olhar no mapa. Caio passa por trás e corrige a altura do seu mouse uma vez.',
@@ -320,6 +323,7 @@ const day03 = {
           {
             id: 'r3',
             filler: 0,
+            minigame: 'reflex',
             context: 'Round decisivo · você é o último vivo contra dois. O bomb está no chão, perto do site B.',
             success: 'Você usa o som do bomb para atrair um, mata o outro no ângulo e desarma.',
             failure: 'Você tenta desarmar cedo. O primeiro adversário aparece e o segundo só espera o som.',
